@@ -49,6 +49,20 @@ js/main.js → const copy = { zh: ..., en: ... }
 
 未确认的经历、教育、推荐语和简历不要以占位内容发布；有真实内容后再加区块。
 
+## 大帅过滤器介绍页
+
+`poe2/dashuai-filter/` 是独立页面，地址 https://huangjin.online/poe2/dashuai-filter/ ，主页不放入口，样式也不跟主页走。
+
+- `index.html` 是手写的；`installer.exe`、`filters.zip` 和 `data.json` 由工具生成，不要手改。
+- 更新市价或过滤器后，在 `~/dev/games/poe2-cn-filter-pro` 运行下面的命令，再提交并推送：
+
+```bash
+poe2-filter page ~/dev/personal/personal-page/poe2/dashuai-filter
+```
+
+- 每次更新会让仓库增加约 12 MB。放在同一个域名下，是因为国内打开 GitHub 的下载地址经常失败。
+- `share.png` 是分享时的封面图，`logo.png` 是国服官网的游戏标志。
+
 ## 发布
 
 改动 `css/style.css` 或 `js/main.js` 后，同时更新 `index.html` 里引用的 `?v=` 版本号，避免浏览器沿用缓存的旧文件。

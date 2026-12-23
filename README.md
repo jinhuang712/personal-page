@@ -72,7 +72,7 @@ poe2-filter page ~/dev/personal/personal-page/poe2/dashuai-filter
 - 整个文件夹由 [poe2-open-skill-tree](https://github.com/jinhuang712/poe2-open-skill-tree) 生成，不要手改。更新时在 `~/dev/games/poe2/poe2-open-skill-tree` 运行下面的命令，再提交并推送：
 
 ```bash
-python3 poe2.py site ~/dev/personal/personal-page/poe2/skill-tree https://huangjin.online/poe2/skill-tree/
+go run ./cmd/poe2-tree site ~/dev/personal/personal-page/poe2/skill-tree https://huangjin.online/poe2/skill-tree/
 ```
 
 - 图像在 `art/`，网页只加载所选职业的图像。图像没有变化时，更新只让仓库增加约 1 MB。

@@ -81,16 +81,10 @@ go run ./cmd/poe2-tree site ~/dev/personal/personal-page/poe2/skill-tree https:/
 
 ## 骨矛穿刺攻略
 
-`poe2/bd/gumao-chuanci/` 是独立页面，地址 https://huangjin.online/poe2/bd/gumao-chuanci/ ，主页不放入口。
+攻略在飞书文档： https://my.feishu.cn/docx/FuBydtwyuow2uHxK1jOcPXF0nhc 。`poe2/bd/gumao-chuanci/` 只负责把旧地址 https://huangjin.online/poe2/bd/gumao-chuanci/ 跳转过去，主页不放入口。
 
-- 整个文件夹由工具生成，不要手改。更新时在 `~/dev/games/poe2` 运行下面的命令，再提交并推送：
-
-```bash
-python3 bd/骨矛穿刺/make_guide.py --site ~/dev/personal/personal-page/poe2/bd/gumao-chuanci https://huangjin.online/poe2/bd/gumao-chuanci/
-```
-
-- 图片在 `art/`，完整天赋树在 `tree.html`，读者点开时才加载。
-- `share.jpg` 是分享时的封面图。
+- `share.jpg` 是分享旧地址时的封面图。
+- 更新攻略的方法写在 `~/dev/games/poe2/AGENTS.md`。
 
 ## 发布
 

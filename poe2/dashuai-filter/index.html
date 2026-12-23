@@ -31,13 +31,14 @@ h1, h2, .slogan, ol b { font-family: var(--title); font-weight: 900; }
 /* 物品名牌，颜色和字号都来自 data.json */
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .drop { display: inline-flex; align-items: center; gap: 7px; }
+.tag[hidden], .row[hidden] { display: none; }
 .tag { border: 1.5px solid; padding: .1em .58em .16em; line-height: 1.32; white-space: nowrap; font-size: calc(var(--size) * var(--scale, .5) * 1px); }
 /* 游戏在名字右侧给每个孔画一个小方块：两个并排，第三个在右边那个的下面 */
 .sockets { display: inline-grid; grid-template-columns: .22em .22em; gap: .14em; direction: rtl; margin-left: .44em; vertical-align: middle; }
 .sockets i { height: .22em; background: #fff; }
 .gone .sockets i { background: currentColor; }
 .hint { color: var(--on-coal); font-size: 13px; white-space: nowrap; }
-.gone { --size: 32 !important; color: #747b83 !important; background: none !important; border: 1.5px dashed #4d535a !important; }
+.gone { color: #69717a !important; background: none !important; border: 1.5px dashed #434a52 !important; }
 
 /* 首屏：标题就是最值钱的那块名牌 */
 .hero { padding: 48px var(--gutter) 52px; text-align: center; }
@@ -67,28 +68,32 @@ h2 { font-size: clamp(29px, 3.4vw, 38px); line-height: 1.35; }
 .tabs button:hover { color: #fff; }
 .tabs button[aria-pressed=true] { border-color: var(--edge); color: #fff; font-weight: 600; }
 .best { margin-left: 6px; color: #ff8d92; font-size: 12px; font-weight: 600; }
-/* 金字塔：每层是一款过滤器，底边的宽度是它显示的种类数，顶边接着上一层的底边 */
-.pyramid { display: grid; gap: 4px; margin-top: 30px; }
-.pyramid button, .scenes button { border: 0; background: none; color: var(--on-coal); font: inherit; text-align: left; cursor: pointer; }
-.pyramid button { display: grid; grid-template-columns: 190px 1fr 120px; align-items: center; gap: 32px; height: 62px; }
+/* 金字塔：每层是一款过滤器，里面放几件从这一层才开始显示的物品。--top 和 --base 是这一层顶边和底边的宽度 */
+.pyramid { --tall: 540px; --scale: .47; position: relative; margin-top: 34px; }
+.pyramid button, .scenes button { border: 0 solid; background: none; color: var(--on-coal); font: inherit; text-align: left; cursor: pointer; }
+.pyramid button { display: grid; grid-template-columns: 150px 1fr 110px; align-items: end; width: 100%; padding: 0; border-bottom: 1px solid #2b3036; }
 .pyramid b, .scenes b { color: #eceef0; font-size: 19px; font-weight: 600; }
 .pyramid .use, .scenes .use { display: block; font-size: 14px; line-height: 1.4; }
-.layer { height: 100%; background: #4a5058; clip-path: polygon(calc(50% - var(--top) / 2) 0, calc(50% + var(--top) / 2) 0, calc(50% + var(--base) / 2) 100%, calc(50% - var(--base) / 2) 100%); }
+.pyramid .name, .pyramid .number { padding-bottom: 14px; }
+.slab { position: relative; display: block; height: calc(var(--tall) * var(--share)); }
+.face { position: absolute; inset: 0; clip-path: polygon(calc(50% - var(--top) / 2) 0, calc(50% + var(--top) / 2) 0, calc(50% + var(--base) / 2) 100%, calc(50% - var(--base) / 2) 100%); background: linear-gradient(#4b535d, #3b424a); }
+.off .face { background: #212529; }
+@media (hover: hover) { .pyramid button:hover .face { filter: brightness(1.18); } }
+.pyramid button[aria-pressed=true] .slab::after { content: ""; position: absolute; left: calc(50% - var(--base) / 2); bottom: -1px; width: var(--base); height: 4px; background: var(--edge); }
+.pyramid button[aria-pressed=true] .number { color: #ff8d92; }
+.inside { position: absolute; inset: 0; display: grid; gap: 9px; align-content: center; }
+.pyramid button:first-child .inside { align-content: end; padding-bottom: 16px; }
+.inside .row { flex-wrap: nowrap; justify-content: center; }
 .number { color: #eceef0; font-size: 24px; font-weight: 600; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .number small { margin-left: 4px; color: var(--on-coal); font-size: 14px; font-weight: 400; }
-.pyramid button:hover .layer { background: #666e78; }
-.pyramid button[aria-pressed=true] .layer { background: var(--edge); }
 .scenes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
 .scenes button { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 20px 13px; border: 1px solid var(--seam); }
 .scenes button:hover { border-color: #666e78; }
 .scenes button[aria-pressed=true] { border-color: var(--edge); box-shadow: inset 0 0 0 1px var(--edge); }
-.kinds { margin: 40px 0 22px; color: #eceef0; font-size: 18px; }
+.kinds { margin-top: 26px; color: #eceef0; font-size: 18px; }
 .kinds span { display: inline-block; }
 .kinds .chosen { display: none; }
-.piles { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 40px; }
-.piles h3 { margin-bottom: 14px; color: var(--on-coal); font-size: 15px; font-weight: 400; }
-.piles .rows { display: grid; gap: 9px; }
-.count { margin-top: 30px; color: var(--on-coal); font-size: 15px; }
+.count { margin-top: 4px; color: var(--on-coal); font-size: 15px; }
 .ladder > div { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 24px; padding: 11px 0; border-bottom: 1px solid #272b30; }
 .ladder .note { color: #cdd2d7; }
 
@@ -113,8 +118,6 @@ footer { padding-top: 0; padding-bottom: 40px; color: var(--on-stone); font-size
   .meta { margin-top: 8px; }
 }
 @media (max-width: 860px) {
-  .piles { grid-template-columns: 1fr 1fr; }
-  .piles > :first-child { grid-row: span 2; }
   ol { grid-template-columns: 1fr; gap: 26px; }
 }
 @media (max-width: 560px) {
@@ -127,19 +130,23 @@ footer { padding-top: 0; padding-bottom: 40px; color: var(--on-stone); font-size
   .coal section + section { margin-top: 60px; }
   .tabs { gap: 0 22px; margin-bottom: 26px; }
   .tabs button { min-height: 46px; font-size: 17px; }
-  .pyramid { margin-top: 22px; gap: 3px; }
-  .pyramid button { grid-template-columns: 74px 1fr 74px; gap: 8px; height: 52px; }
-  .pyramid .use { display: none; }
-  .pyramid .best { display: block; margin: -4px 0 0; line-height: 1.2; }
+  .pyramid { --tall: 440px; --scale: .345; margin-top: 24px; }
+  .pyramid button { grid-template-columns: 44px 1fr; }
+  .pyramid .name, .pyramid .number { grid-column: 1; grid-row: 1; padding-bottom: 8px; }
+  .pyramid .name { padding-bottom: 27px; line-height: 1.2; }
+  .pyramid .number { text-align: left; font-size: 14px; line-height: 1.2; }
+  .pyramid .number small, .pyramid .use, .scenes .use { display: none; }
+  .slab { grid-column: 2; }
+  .pyramid .best { display: block; margin: 0; font-size: 11px; line-height: 1.1; }
   .pyramid b, .scenes b { font-size: 17px; }
-  .number { font-size: 19px; }
+  .inside { gap: 6px; }
+  .inside .row { gap: 6px; }
+  .pyramid button:first-child .inside { padding-bottom: 9px; }
   .scenes { gap: 10px; }
   .scenes button { padding: 10px 12px 11px; gap: 6px; }
-  .scenes .use { display: none; }
-  .kinds { margin: 26px 0 18px; font-size: 16px; }
+  .scenes .number { font-size: 19px; }
+  .kinds { font-size: 16px; }
   .kinds .chosen { display: block; color: var(--on-coal); }
-  .piles { gap: 26px 14px; --scale: .38; }
-  .piles .row { gap: 6px; }
   .ladder { --scale: .42; }
   .ladder > div { grid-template-columns: 1fr; gap: 7px; padding: 13px 0; }
   .install { padding-top: 52px; padding-bottom: 44px; }
@@ -171,8 +178,7 @@ footer { padding-top: 0; padding-bottom: 40px; color: var(--on-stone); font-size
       <p class="lead">越往下，显示的物品越多。点一层看效果。</p>
       <div id="filters" role="group" aria-label="选择过滤器"><div class="pyramid" id="pyramid"></div><div class="scenes" id="scenes"></div></div>
       <p class="kinds" id="kinds" aria-live="polite"></p>
-      <div class="piles" id="piles"></div>
-      <p class="count" id="count"></p>
+      <p class="count">种类按终局掉落统计，装备按底子、稀有度和等阶分别计算。</p>
     </section>
 
     <section class="wrap" aria-labelledby="colours">
@@ -236,32 +242,69 @@ function tabs(box, names, start, show) {
 const title = f => f.file.replace('.filter', '').split('-').pop();
 const kinds = f => f.kinds.goods + f.kinds.uniques + f.kinds.gear;
 
-// 档位按显示的种类数从少到多叠成金字塔，场景单独放在下面。
+// 金字塔每层占总高度的份额。塔尖要放得下样例，所以最高。
+const shares = [.4, .15, .15, .15, .15];
+const lonely = 2; // 塔尖太窄，前两件各占一行。
+
+// 档位按显示的种类数从少到多往下排，场景单独放在下面。样例放进显示它的最严的一层。
 function choices(filters, show) {
   const buttons = new Map();
   const button = (f, ...middle) => {
-    const name = el('span', '', el('b', '', title(f)), ...(f.recommended ? [el('span', 'best', '推荐')] : []), el('span', 'use', f.note));
+    const name = el('span', 'name', el('b', '', title(f)), ...(f.recommended ? [el('span', 'best', '推荐')] : []), el('span', 'use', f.note));
     const node = el('button', '', name, ...middle, el('span', 'number', String(kinds(f)), el('small', '', '种')));
     node.type = 'button';
     node.onclick = () => choose(f);
     buttons.set(f, node);
     return node;
   };
+  const levels = filters.filter(f => !f.scene).sort((a, b) => kinds(a) - kinds(b));
+  const home = levels[0].pyramid.map((_, i) => levels.findIndex(f => !f.pyramid[i].hidden));
+  const slabs = levels.map(() => el('span', 'slab', el('span', 'face'), el('span', 'inside')));
   const choose = f => {
     buttons.forEach((node, other) => node.setAttribute('aria-pressed', other === f));
+    slabs.forEach((slab, level) => {
+      const samples = f.pyramid.filter((_, i) => home[i] === level);
+      const rows = level ? [samples] : [...samples.slice(0, lonely).map(s => [s]), samples.slice(lonely)];
+      slab.lastChild.replaceChildren(...rows.map(samples => row({ samples })));
+      slab.classList.toggle('off', samples.every(s => s.hidden));
+    });
+    fit();
     show(f);
   };
-  const levels = filters.filter(f => !f.scene).sort((a, b) => kinds(a) - kinds(b));
-  let top = 0;
-  $('pyramid').replaceChildren(...levels.map(f => {
-    const base = kinds(f) / kinds(levels.at(-1)) * 100;
-    const layer = el('span', 'layer');
-    layer.style.cssText = `--top:${top}%;--base:${base}%`;
-    top = base;
-    return button(f, layer);
-  }));
+  let above = 0;
+  slabs.forEach((slab, level) => {
+    slab.style.cssText = `--share:${shares[level]};--top:${above * 100}%;--base:${(above + shares[level]) * 100}%`;
+    above += shares[level];
+  });
+  $('pyramid').replaceChildren(...levels.map((f, level) => button(f, slabs[level])));
   $('scenes').replaceChildren(...filters.filter(f => f.scene).map(f => button(f)));
+
+  // 去掉超出斜边的样例：一行有几件时去掉最后一件，只剩一件就去掉整行，直到都放得下。
+  function fit() {
+    let top = 0;
+    slabs.forEach((slab, level) => {
+      const lines = [...slab.querySelectorAll('.row')];
+      lines.forEach(line => { line.hidden = false; [...line.children].forEach(tag => { tag.hidden = false; }); });
+      const box = slab.getBoundingClientRect();
+      const width = line => {
+        const tags = [...line.children].filter(tag => !tag.hidden).map(tag => tag.getBoundingClientRect());
+        return tags.at(-1).right - tags[0].left;
+      };
+      const fits = line => width(line) + 4 <= box.width * (top + shares[level] * (line.getBoundingClientRect().top - box.top) / box.height);
+      for (;;) {
+        const shown = lines.filter(line => !line.hidden);
+        const worst = shown.filter(line => !fits(line)).sort((a, b) => width(b) - width(a))[0];
+        if (!worst) break;
+        const tags = [...worst.children].filter(tag => !tag.hidden);
+        if (tags.length > 1) tags.at(-1).hidden = true;
+        else if (shown.length > 1) worst.hidden = true;
+        else break;
+      }
+      top += shares[level];
+    });
+  }
   choose(filters.find(f => f.recommended));
+  addEventListener('resize', fit);
 }
 
 function draw(data) {
@@ -278,10 +321,6 @@ function draw(data) {
   choices(filters, f => {
     const { goods, uniques, gear } = f.kinds;
     $('kinds').replaceChildren(el('span', 'chosen', f.note), el('span', '', `${title(f)}显示 ${kinds(f)} 种：`), el('span', '', `通货 ${goods}，暗金 ${uniques}，装备 ${gear}`));
-    const drops = f.preview.flatMap(p => p.rows).flatMap(r => r.samples);
-    const hidden = drops.filter(s => s.hidden).length;
-    $('piles').replaceChildren(...f.preview.map(p => el('div', '', el('h3', '', p.name), el('div', 'rows', ...p.rows.map(row)))));
-    $('count').textContent = `同样 ${drops.length} 件掉落，显示 ${drops.length - hidden} 件，隐藏 ${hidden} 件。种类按终局掉落统计，装备按底子、稀有度和等阶分别计算。`;
   });
 
   tabs($('pages'), data.pages.map(p => p.name), 0, i => {

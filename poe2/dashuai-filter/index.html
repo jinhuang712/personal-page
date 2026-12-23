@@ -79,10 +79,10 @@ h2 { font-size: clamp(29px, 3.4vw, 38px); line-height: 1.35; }
 .tier small { margin-left: 4px; color: var(--on-coal); font-size: 14px; font-weight: 400; }
 .slab { position: relative; height: calc(var(--tall) * var(--share)); }
 .face { position: absolute; inset: 0; background: var(--face); clip-path: polygon(calc(50% - var(--top) / 2) 0, calc(50% + var(--top) / 2) 0, calc(50% + var(--base) / 2) 100%, calc(50% - var(--base) / 2) 100%); }
-.inside { position: absolute; inset: 0; display: grid; gap: 9px; align-content: center; }
+.inside { position: absolute; inset: 0; display: grid; align-content: center; }
 .tier:first-child .inside { align-content: end; padding-bottom: 16px; }
 .inside .row { flex-wrap: nowrap; justify-content: center; }
-.tag[hidden], .row[hidden] { display: none; }
+.tag[hidden] { display: none; }
 .rest { margin: 48px 0 8px; font-size: 18px; font-weight: 600; }
 .ladder > div { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 24px; padding: 11px 0; border-bottom: 1px solid #272b30; }
 .ladder .note { color: #cdd2d7; }
@@ -131,7 +131,6 @@ footer { padding-top: 0; padding-bottom: 40px; color: var(--on-stone); font-size
   .slab { grid-area: 1 / 2 / 3 / 3; }
   .up { display: none; }
   .tier small { margin-left: 2px; font-size: 12px; }
-  .inside { gap: 6px; }
   .inside .row { gap: 5px; }
   .tier:first-child .inside { padding-bottom: 10px; }
   .rest { margin-top: 38px; font-size: 16px; }
@@ -231,12 +230,10 @@ function tabs(box, names, start, show) {
 
 // 塔身的颜色跟着名牌走：红、青、绿，最底层是不值钱的灰。
 const faces = ['#66202a', '#54202a', '#1d4c58', '#1a3f4a', '#23573c', '#1f4a34', '#1b3d2c', '#2a2e34'];
-const lonely = 1; // 塔尖太窄，第一件单独占一行。
 
 function pyramid(tiers) {
   const slabs = tiers.map((tier, level) => {
-    const rows = level ? [tier.samples] : [tier.samples.slice(0, lonely), tier.samples.slice(lonely)];
-    const inside = el('div', 'inside', ...rows.map(samples => row({ samples: samples.map(s => ({ ...s, hint: '' })) })));
+    const inside = el('div', 'inside', row({ samples: (tier.samples || []).map(s => ({ ...s, hint: '' })) }));
     const slab = el('div', 'slab', el('span', 'face'), inside);
     slab.style.setProperty('--face', faces[level] || faces.at(-1));
     return slab;
@@ -245,34 +242,37 @@ function pyramid(tiers) {
     el('span', 'note', tier.note.replace('以上', ''), ...(tier.note.endsWith('以上') ? [el('span', 'up', '以上')] : [])),
     slabs[level], el('span', 'number', String(tier.count), el('small', '', '种')))));
 
-  // 塔尖要放得下名牌，所以比别的层高。去掉超出斜边的样例：一行有几件时去掉最后一件，只剩一件就去掉整行。
+  // 塔尖比别的层高，塔窄时再加高，直到放得下一件。
   function fit() {
-    const tip = slabs[0].clientWidth < 600 ? .42 : .3; // 塔越窄，塔尖那层越要高，名牌才放得下。
-    let top = 0;
+    for (let tip = .3; tip <= .5; tip += .03) {
+      if (fill(tip)) break;
+    }
+  }
+
+  // 样例按顺序放，放不进斜边以内的就跳过。返回塔尖放下了几件。
+  function fill(tip) {
+    let top = 0, crown = 0;
     slabs.forEach((slab, level) => {
       const share = level ? (1 - tip) / (slabs.length - 1) : tip;
       slab.style.setProperty('--share', share);
       slab.style.setProperty('--top', top * 100 + '%');
       slab.style.setProperty('--base', (top + share) * 100 + '%');
-      const lines = [...slab.querySelectorAll('.row')];
-      lines.forEach(line => { line.hidden = false; [...line.children].forEach(tag => { tag.hidden = false; }); });
       const box = slab.getBoundingClientRect();
-      const width = line => {
-        const tags = [...line.children].filter(tag => !tag.hidden).map(tag => tag.getBoundingClientRect());
-        return tags.at(-1).right - tags[0].left;
-      };
-      const fits = line => width(line) + 14 <= box.width * (top + share * (line.getBoundingClientRect().top - box.top) / box.height);
-      for (;;) {
-        const shown = lines.filter(line => !line.hidden);
-        const worst = shown.filter(line => !fits(line)).sort((a, b) => width(b) - width(a))[0];
-        if (!worst) break;
-        const tags = [...worst.children].filter(tag => !tag.hidden);
-        if (tags.length > 1) tags.at(-1).hidden = true;
-        else if (shown.length > 1) worst.hidden = true;
-        else break;
+      const tags = [...slab.querySelectorAll('.tag')];
+      tags.forEach(tag => { tag.hidden = true; });
+      const shown = [];
+      for (const tag of tags) {
+        tag.hidden = false;
+        shown.push(tag);
+        const first = shown[0].getBoundingClientRect(), last = tag.getBoundingClientRect();
+        const highest = Math.min(...shown.map(t => t.getBoundingClientRect().top));
+        const room = box.width * (top + share * (highest - box.top) / box.height);
+        if (last.right - first.left + 12 > room) shown.pop().hidden = true;
       }
+      if (!level) crown = shown.length;
       top += share;
     });
+    return crown;
   }
   fit();
   addEventListener('resize', fit);

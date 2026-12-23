@@ -10,137 +10,147 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://huangjin.online/poe2/dashuai-filter/">
 <meta property="og:image" content="https://huangjin.online/poe2/dashuai-filter/share.png">
-<meta name="theme-color" content="#1a1613">
+<meta name="theme-color" content="#e4e6e8">
 <link rel="canonical" href="https://huangjin.online/poe2/dashuai-filter/">
 <link rel="icon" type="image/png" href="icon.png">
 <style>
+/* 标题用思源宋体（SIL OFL 许可），只含本页标题用到的字。改标题时要重做 title.woff2，做法见仓库的 README。 */
+@font-face { font-family: "Page Title"; src: url(title.woff2) format("woff2"); font-weight: 900; font-display: swap; }
 :root {
-  --ink: #1c2127; --quiet: #5a636e; --line: #dfe3e8; --soft: #f4f5f7; --blush: #fdeef0;
-  --accent: #c21626; --accent-deep: #a31220; --chalk: #d6ccbc; --shadow: #7d7264;
-  --ground: radial-gradient(ellipse at 50% 40%, #51483d 0, #2b2520 60%, #1a1613 100%);
-  --gutter: clamp(20px, 5vw, 48px);
+  --stone: #e4e6e8; --coal: #17191c; --seal: #c40e1e; --edge: #e23a45;
+  --on-stone: #535a62; --on-coal: #a3aab2; --seam: #3a3f45;
+  --title: "Page Title", "Noto Serif SC", "Songti SC", SimSun, serif;
+  --gutter: clamp(20px, 5vw, 56px);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { color: var(--ink); background: #fff; font: 16px/1.7 "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-.wrap { width: min(1080px, 100%); margin: 0 auto; padding: 0 var(--gutter); }
-:focus-visible { outline: 3px solid #4c9ffe; outline-offset: 2px; }
+body { color: var(--coal); background: var(--stone); font: 16px/1.7 "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.wrap { width: min(1136px, 100%); margin: 0 auto; padding: 0 var(--gutter); }
+:focus-visible { outline: 3px solid #2f7de1; outline-offset: 3px; }
+h1, h2, .slogan, ol b { font-family: var(--title); font-weight: 900; }
 
 /* 物品名牌，颜色和字号都来自 data.json */
-.row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .drop { display: inline-flex; align-items: center; gap: 7px; }
-.tag { border: 1.5px solid; padding: .1em .58em .16em; line-height: 1.32; white-space: nowrap; font-size: calc(var(--size) * var(--scale, .42) * 1px); }
-.hint { color: var(--chalk); font-size: 13px; white-space: nowrap; }
-.gone { color: var(--shadow) !important; background: none !important; border: 1.5px dashed #6a6055 !important; }
+.tag { border: 1.5px solid; padding: .1em .58em .16em; line-height: 1.32; white-space: nowrap; font-size: calc(var(--size) * var(--scale, .5) * 1px); }
+.hint { color: var(--on-coal); font-size: 13px; white-space: nowrap; }
+.gone { --size: 32 !important; color: #747b83 !important; background: none !important; border: 1.5px dashed #4d535a !important; }
 
-/* 首屏 */
-.hero { background: var(--ground); color: #f6f1e8; }
-.hero .wrap { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 48px; padding-top: 64px; padding-bottom: 68px; }
-.logo { display: block; width: 250px; height: auto; margin: 0 0 22px -12px; }
-h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1.15; font-weight: 700; letter-spacing: .02em; }
-.slogan { margin-top: 12px; font-size: clamp(19px, 2.4vw, 24px); }
-.about { margin-top: 4px; color: var(--chalk); }
-.get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 30px; }
-.button { display: inline-block; padding: 13px 34px 14px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; font: inherit; font-size: 18px; font-weight: 600; text-decoration: none; cursor: pointer; }
-.button:hover { background: var(--accent-deep); }
-.meta { color: var(--chalk); font-size: 14px; line-height: 1.6; }
-#times { display: block; }
-.mirror { margin-top: 16px; color: var(--chalk); font-size: 15px; }
-.mirror a { margin: 0 .25em; color: inherit; text-decoration-color: currentColor; text-underline-offset: 4px; }
-.mirror a:hover { color: #fff; }
-.phone { display: none; margin-top: 18px; font-size: 14px; color: var(--chalk); }
-.phone button { margin-left: 8px; padding: 4px 12px; border: 1px solid var(--shadow); border-radius: 5px; background: none; color: inherit; font: inherit; }
-#cover { --scale: .54; display: grid; gap: 10px; }
+/* 首屏：标题就是最值钱的那块名牌 */
+.hero { padding: 48px var(--gutter) 52px; text-align: center; }
+h1 { display: inline-block; padding: .08em .34em .17em; border: clamp(4px, .5vw, 6px) solid var(--edge); background: #fff; color: var(--seal); font-size: clamp(50px, 10vw, 124px); line-height: 1.16; white-space: nowrap; box-shadow: 0 34px 60px -24px rgba(90, 10, 20, .42); }
+#cover { --scale: .49; display: grid; gap: 7px; margin-top: 24px; min-height: 380px; align-content: start; }
+#cover .row { justify-content: center; }
+.slogan { margin-top: 26px; font-size: clamp(24px, 3vw, 30px); line-height: 1.4; }
+.about { color: var(--on-stone); }
+.button { display: inline-block; margin-top: 18px; padding: 14px 54px 15px; background: var(--coal); color: #fff; font-size: 20px; font-weight: 600; text-decoration: none; }
+.button:hover { background: var(--seal); }
+.meta, .mirror, .phone { color: var(--on-stone); font-size: 14px; }
+.meta { margin-top: 12px; }
+#day, #times { display: inline-block; }
+#times:not(:empty)::before { content: "，"; }
+.mirror a { margin: 0 .25em; color: inherit; text-underline-offset: 4px; }
+.mirror a:hover { color: var(--seal); }
+.phone { display: none; margin-top: 10px; }
+.phone button { margin-left: 8px; padding: 4px 12px; border: 1px solid #9aa1a8; background: none; color: inherit; font: inherit; }
 
-/* 正文 */
-section { padding: 68px 0 0; }
-h2 { font-size: 28px; line-height: 1.3; font-weight: 700; }
-.lead { margin-top: 4px; color: var(--quiet); min-height: 1.7em; }
-.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0 16px; }
-.tabs button { min-height: 42px; padding: 0 18px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; }
-.tabs button:hover { background: var(--soft); }
-.tabs button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: #fff; }
-.best { margin-left: 6px; font-size: 12px; color: var(--accent); font-weight: 600; }
-[aria-pressed=true] .best { color: #ffb9c0; }
-.stage { border-radius: 8px; background: var(--ground); padding: 26px 30px 30px; }
-.piles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.piles h3 { margin-bottom: 12px; color: var(--chalk); font-size: 14px; font-weight: 400; }
-.piles .rows { --scale: .43; display: grid; gap: 9px; }
-.count { margin-top: 24px; color: var(--chalk); font-size: 14px; }
-.ladder { display: grid; gap: 12px; }
-.ladder > div { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 18px; }
-.ladder .note { color: var(--chalk); font-size: 14px; line-height: 1.5; }
+/* 深色部分：对比和颜色 */
+.coal { background: var(--coal); color: #eceef0; padding: 68px 0 84px; }
+.coal section + section { margin-top: 84px; }
+h2 { font-size: clamp(29px, 3.4vw, 38px); line-height: 1.35; }
+.lead { min-height: 1.7em; color: var(--on-coal); font-size: 17px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0 34px; margin: 18px 0 32px; border-bottom: 1px solid var(--seam); }
+.tabs button { min-height: 52px; margin-bottom: -1px; border: 0; border-bottom: 4px solid transparent; background: none; color: var(--on-coal); font: inherit; font-size: 18px; cursor: pointer; }
+.tabs button:hover { color: #fff; }
+.tabs button[aria-pressed=true] { border-color: var(--edge); color: #fff; font-weight: 600; }
+.best { margin-left: 6px; color: #ff8d92; font-size: 12px; font-weight: 600; }
+.piles { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 40px; }
+.piles h3 { margin-bottom: 14px; color: var(--on-coal); font-size: 15px; font-weight: 400; }
+.piles .rows { display: grid; gap: 9px; }
+.count { margin-top: 30px; color: var(--on-coal); font-size: 15px; }
+.ladder > div { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 24px; padding: 11px 0; border-bottom: 1px solid #272b30; }
+.ladder .note { color: #cdd2d7; }
 
 /* 安装 */
-ol { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 24px; }
-ol li { counter-increment: step; padding-top: 14px; border-top: 2px solid var(--ink); }
-ol b { display: block; font-size: 18px; }
-ol b::before { content: counter(step) " "; color: var(--accent); }
-ol p { margin-top: 4px; color: var(--quiet); font-size: 15px; }
+.install { padding-top: 68px; padding-bottom: 64px; }
+ol { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 26px; }
+ol li { counter-increment: step; position: relative; padding-left: 58px; }
+ol li::before { content: counter(step); position: absolute; left: 0; top: 0; color: var(--seal); font: 900 58px/1 var(--title); }
+ol b { display: block; font-size: 22px; line-height: 1.4; }
+ol p { margin-top: 2px; color: var(--on-stone); }
 .path { display: inline-flex; flex-wrap: wrap; gap: 0 6px; }
-.aside { margin-top: 28px; padding: 16px 20px; border-radius: 8px; background: var(--soft); font-size: 15px; }
-.aside a, footer a { color: var(--accent); }
-footer.wrap { margin-top: 64px; padding-top: 0; padding-bottom: 44px; color: var(--quiet); font-size: 13px; }
+.aside { margin-top: 40px; padding-top: 20px; border-top: 1px solid #c3c8cd; color: var(--on-stone); font-size: 15px; }
+.aside a { color: var(--seal); }
+footer { padding-top: 0; padding-bottom: 40px; color: var(--on-stone); font-size: 13px; }
 
+@media (min-width: 861px) and (max-height: 860px) {
+  .hero { padding-top: 26px; padding-bottom: 34px; }
+  h1 { font-size: clamp(50px, 7vw, 86px); }
+  #cover { --scale: .4; gap: 5px; margin-top: 16px; min-height: 300px; }
+  .slogan { margin-top: 14px; font-size: 24px; }
+  .button { margin-top: 10px; padding: 11px 46px 12px; font-size: 18px; }
+  .meta { margin-top: 8px; }
+}
 @media (max-width: 860px) {
-  .hero .wrap { grid-template-columns: 1fr; gap: 36px; padding-top: 40px; padding-bottom: 44px; }
-  .logo { width: 190px; }
-  #cover { --scale: .46; }
   .piles { grid-template-columns: 1fr 1fr; }
   .piles > :first-child { grid-row: span 2; }
-  ol { grid-template-columns: 1fr; gap: 22px; }
+  ol { grid-template-columns: 1fr; gap: 26px; }
 }
 @media (max-width: 560px) {
-  section { padding-top: 52px; }
-  .stage { margin: 0 calc(var(--gutter) * -1); border-radius: 0; padding: 22px var(--gutter) 26px; }
-  .piles { gap: 20px 12px; }
-  .piles .rows { --scale: .35; }
-  .piles .row { gap: 7px; }
-  .tabs button { flex: 1 0 22%; padding: 0 6px; }
-  .ladder { gap: 16px; }
-  .ladder > div { grid-template-columns: 1fr; gap: 6px; }
+  .hero { padding-top: 30px; padding-bottom: 40px; }
+  #cover { --scale: .4; gap: 6px; min-height: 300px; }
+  #cover .row { gap: 6px; }
+  .wide { display: none; }
+  #times { display: block; }
+  #times:not(:empty)::before { content: none; }
+  .coal { padding: 52px 0 60px; }
+  .coal section + section { margin-top: 60px; }
+  .tabs { gap: 0 22px; margin-bottom: 26px; }
+  .tabs button { min-height: 46px; font-size: 17px; }
+  .piles { gap: 26px 14px; --scale: .38; }
+  .piles .row { gap: 6px; }
+  .ladder { --scale: .42; }
+  .ladder > div { grid-template-columns: 1fr; gap: 7px; padding: 13px 0; }
+  .install { padding-top: 52px; padding-bottom: 44px; }
 }
 @media (hover: none) and (pointer: coarse) { .phone { display: block; } }
-@media (prefers-reduced-motion: no-preference) { .tag { transition: color .15s, background-color .15s, border-color .15s; } }
+@media (prefers-reduced-motion: no-preference) {
+  .tag { transition: color .15s, background-color .15s, border-color .15s; }
+  #cover .row { animation: land .34s cubic-bezier(.3, 1.5, .6, 1) backwards; animation-delay: calc(var(--i) * 45ms); }
+  @keyframes land { from { opacity: 0; transform: translateY(-26px); } }
+}
 </style>
 </head>
 <body>
 <header class="hero">
-  <div class="wrap">
-    <div>
-      <img class="logo" src="logo.webp" width="560" height="445" alt="流放之路：降临">
-      <h1>大帅过滤器</h1>
-      <p class="slogan">值不值得捡，一眼便知</p>
-      <p class="about">一款简单清晰的流放之路2国服过滤器</p>
-      <div class="get">
-        <a class="button" id="download" href="https://poe2-cn-dashuai.tos-cn-beijing.volces.com/dashuai-filter/%E5%AE%89%E8%A3%85%E5%A4%A7%E5%B8%85%E8%BF%87%E6%BB%A4%E5%99%A8.exe">免费下载</a>
-        <p class="meta">Windows 版，12 MB<br><span id="day"></span><span id="times"></span></p>
-      </div>
-      <p class="mirror">下载不了？试试<a id="spare" href="installer.exe" download="安装大帅过滤器.exe">备用地址</a>或<a id="mirror" href="https://pan.quark.cn/s/fa036c882ffc" target="_blank" rel="noopener">夸克网盘</a></p>
-      <p class="phone">请用电脑打开本页下载<button type="button" id="copy">复制网址</button></p>
-    </div>
-    <div id="cover" aria-label="掉落名牌示例"></div>
-  </div>
+  <h1>大帅过滤器</h1>
+  <div id="cover" aria-label="掉落名牌示例"></div>
+  <p class="slogan">值不值得捡，一眼便知</p>
+  <p class="about">一款简单清晰的流放之路2国服过滤器</p>
+  <a class="button" id="download" href="https://poe2-cn-dashuai.tos-cn-beijing.volces.com/dashuai-filter/%E5%AE%89%E8%A3%85%E5%A4%A7%E5%B8%85%E8%BF%87%E6%BB%A4%E5%99%A8.exe">免费下载</a>
+  <p class="meta">Windows 版，12 MB，<span id="day"></span><span id="times"></span></p>
+  <p class="mirror">下载不了？试试<a id="spare" href="installer.exe" download="安装大帅过滤器.exe">备用地址</a>或<a id="mirror" href="https://pan.quark.cn/s/fa036c882ffc" target="_blank" rel="noopener">夸克网盘</a></p>
+  <p class="phone">请用电脑打开本页下载<button type="button" id="copy">复制网址</button></p>
 </header>
 
-<main class="wrap">
-  <section aria-labelledby="compare">
-    <h2 id="compare">七款过滤器，按需选用</h2>
-    <p class="lead" id="filter-note" aria-live="polite"></p>
-    <div class="tabs" id="filters" role="group" aria-label="过滤器"></div>
-    <div class="stage">
+<main>
+  <div class="coal">
+    <section class="wrap" aria-labelledby="compare">
+      <h2 id="compare">七款过滤器，按需选用</h2>
+      <p class="lead" id="filter-note" aria-live="polite"></p>
+      <div class="tabs" id="filters" role="group" aria-label="过滤器"></div>
       <div class="piles" id="piles"></div>
       <p class="count" id="count"></p>
-    </div>
-  </section>
+    </section>
 
-  <section aria-labelledby="colours">
-    <h2 id="colours">颜色怎么看</h2>
-    <p class="lead" id="page-note" aria-live="polite"></p>
-    <div class="tabs" id="pages" role="group" aria-label="物品种类"></div>
-    <div class="stage ladder" id="ladder"></div>
-  </section>
+    <section class="wrap" aria-labelledby="colours">
+      <h2 id="colours">颜色怎么看</h2>
+      <p class="lead" id="page-note" aria-live="polite"></p>
+      <div class="tabs" id="pages" role="group" aria-label="物品种类"></div>
+      <div class="ladder" id="ladder"></div>
+    </section>
+  </div>
 
-  <section aria-labelledby="install">
+  <section class="wrap install" aria-labelledby="install">
     <h2 id="install">三步装好</h2>
     <ol>
       <li><b>下载并打开</b><p>双击安装程序，点“安装”。</p></li>
@@ -166,13 +176,29 @@ function el(name, className, ...children) {
 
 // 名牌的颜色、字号和是否隐藏都由过滤器决定，这里只负责画。
 function tag(sample) {
-  const label = el('span', 'tag' + (sample.hidden ? ' gone' : ''), sample.name);
+  const label = el('span', 'tag' + (sample.hidden ? ' gone' : '') + (sample.wide ? ' wide' : ''), sample.name);
   label.style.cssText = `--size:${sample.font};color:${rgb(sample.text)};background-color:${rgb(sample.background)};border-color:${rgb(sample.border || sample.background)}`;
   if (sample.hidden) label.title = '已隐藏';
   return sample.hint ? el('span', 'drop', label, el('span', 'hint', sample.hint)) : label;
 }
 
 const row = r => el('div', 'row', ...r.samples.map(tag));
+
+// 首屏把通货、暗金和其他装备混在一起。同一行的通货和暗金在同一个价位；装备没有市价，跟在边框同色的那一行后面。
+function mixed([goods, uniques, gear]) {
+  const rows = goods.rows.filter(r => r.samples[0].border).map((r, i) => {
+    const samples = r.samples.slice(-3);
+    if (samples.length === 3) samples[0] = { ...samples[0], wide: true };
+    const unique = uniques.rows.find(u => u.note === r.note);
+    if (unique) samples.splice(i % 2 ? samples.length : samples.length - 1, 0, { ...unique.samples[0], hint: '' });
+    return { samples };
+  });
+  ['混沌石', '高级崇高石'].forEach((name, i) => {
+    const at = rows.findIndex(r => r.samples.some(s => s.name === name));
+    if (at >= 0) rows.splice(at + 1, 0, gear.rows[i]);
+  });
+  return rows;
+}
 
 function tabs(box, names, start, show) {
   const buttons = names.map((name, i) => {
@@ -193,7 +219,11 @@ function draw(data) {
   const [y, m, d] = data.day.split('-').map(Number);
   $('day').textContent = `${y} 年 ${m} 月 ${d} 日市价`;
   for (const id of ['download', 'spare', 'zip']) $(id).href += '?v=' + data.day;
-  $('cover').replaceChildren(...data.cover.map(row));
+  $('cover').replaceChildren(...mixed(data.pages).map((r, i) => {
+    const line = row(r);
+    line.style.setProperty('--i', i);
+    return line;
+  }));
 
   const filters = data.filters;
   tabs($('filters'), filters.map(f => {

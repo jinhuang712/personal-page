@@ -347,8 +347,9 @@ function draw(data) {
   $('day').textContent = `市价更新于 ${y} 年 ${m} 月 ${d} 日`;
   for (const id of ['download', 'spare', 'zip']) $(id).href += '?v=' + data.day;
   $('cover').replaceChildren(...data.cover.map(row));
-  shine();
-  addEventListener('resize', shine);
+  // 窗口变了、字体晚到，名牌都会挪位置，光柱要跟着重算。
+  const watcher = new ResizeObserver(shine);
+  for (const part of [$('cover'), $('light')]) watcher.observe(part);
 
   const filters = data.filters;
   tabs($('filters'), filters.map(f => {

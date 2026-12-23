@@ -54,10 +54,10 @@ js/main.js → const copy = { zh: ..., en: ... }
 `poe2/dashuai-filter/` 是独立页面，地址 https://huangjin.online/poe2/dashuai-filter/ ，主页不放入口，样式也不跟主页走。
 
 - `index.html` 是手写的；`installer.exe`、`filters.zip` 和 `data.json` 由工具生成，不要手改。
-- 更新市价或过滤器后，在 `~/dev/games/poe2-dashuai-filter` 运行下面的命令，再提交并推送：
+- 更新市价或过滤器后，在 `~/dev/games/poe2-dashuai-filter` 运行下面的命令。它更新本页的文件和 `share.png`，提交并推送，再更新其他下载处：
 
 ```bash
-poe2-filter page ~/dev/personal/personal-page/poe2/dashuai-filter
+bash publish/release.sh
 ```
 
 - 主下载按钮和压缩包指向火山引擎对象存储：北京的桶 `poe2-cn-dashuai`，文件夹 `dashuai-filter/`，因为文件在国内才下载得快。每次下载约 0.6 分钱。更新时用同名文件 `安装大帅过滤器.exe` 和 `大帅过滤器.zip` 覆盖，不用改链接。桶里的文件人人都能下载，不要放别的东西。

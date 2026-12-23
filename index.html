@@ -1,146 +1,190 @@
 <!DOCTYPE html>
-<!--
-  ██ 方向契约（design-v2 · 用户收敛版）
-  THESIS: 双语专业身份页，以简单自我介绍、技术关键词与开源项目清单建立信任；
-          拒绝无信息的视觉面板、随机图片、营销式卡片与占位履历。
-  OWN-WORLD: 暖纸底、墨字、单一朱砂强调、发丝线；Geist / Noto Sans SC / Geist Mono；
-             中英文可切换，语言偏好持久化；「锦」仅保留为 favicon 身份锚点。
-  STORY: 访客识别姓名与身份 → 浏览技术关键词 → 扫读项目清单 → GitHub、LinkedIn 或邮件联系。
-  FIRST VIEWPORT: 文字优先 Hero：姓名、普通自我介绍、GitHub 与 LinkedIn 按钮、邮箱；
-                  下方为连续技术关键词带，不放任何无信息装饰。
-  FORM: User override: 保留技术 marquee；删除 Editorial Split、Bento、随机图片、履历占位与测试组件。
-  FINISH: unreviewed and undocumented is unfinished; this build ends with
-          the finish review, the verdict, and DESIGN.md.
--->
-<html lang="zh-CN">
+<html lang="zh-CN" data-l="zh">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>黄锦 Huang Jin — 软件工程师</title>
-<meta id="meta-description" name="description" content="黄锦的个人主页：构建面向 AI Agent 与开发者的开源工具。">
-<meta property="og:title" content="黄锦 Huang Jin — 软件工程师">
-<meta property="og:description" content="构建面向 AI Agent 与开发者的开源工具。">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://huangjin.online">
-<meta name="theme-color" content="#F7F6F3">
+<meta charset="utf-8">
+<title>黄锦 Huang Jin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="黄锦，软件工程师，主要做 AI 工具和 Agent 相关的开源项目。">
 <link rel="canonical" href="https://huangjin.online/">
-<link rel="icon" type="image/svg+xml" href="assets/seal.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20260926a">
+<link rel="icon" href="assets/icon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="黄锦 Huang Jin">
+<meta property="og:description" content="黄锦，软件工程师，主要做 AI 工具和 Agent 相关的开源项目。">
+<meta property="og:url" content="https://huangjin.online/">
+<style>
+@font-face{font-family:'JetBrains Mono';font-weight:400 700;font-display:swap;src:url(assets/fonts/jetbrains-mono.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131313);--ink:light-dark(#141414,#f1efe8);--dim:light-dark(#595959,#aaa69c);--line:light-dark(#141414,#77736a);--dash:light-dark(#c4c4c4,#3d3b36);--edge:light-dark(#0000001f,#ffffff2e);--hi:#ffc61a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'JetBrains Mono','PingFang SC','Noto Sans SC','Microsoft YaHei',monospace;overflow-x:clip}
+:root[data-l=zh] .en,:root[data-l=en] .zh{display:none}
+main{max-width:760px;margin:0 auto;padding:72px 24px 56px}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+a:hover{background:var(--hi);color:#141414;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+h1{margin:0;line-height:0}
+h1 svg{height:80px;width:auto;max-width:100%}
+h1 svg.en{height:40px}
+.lang{display:flex;flex:none;border:1.5px solid var(--line)}
+.lang button{border:0;background:none;color:inherit;font:inherit;font-size:14px;line-height:1;padding:9px 12px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.intro{margin:28px 0 0;font-size:17px;text-wrap:pretty}
+.contact{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px 26px}
+.total{margin:10px 0 0;color:var(--dim);font-size:15px}
+.total b{color:var(--ink)}
+section{position:relative;margin-top:64px;border:1.5px solid var(--line);padding:20px 24px 8px}
+h2{position:absolute;top:0;left:16px;transform:translateY(-50%);margin:0;padding:3px 12px;background:var(--hi);color:#141414;font-size:16px;line-height:1.5}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:0 18px;padding:18px 0;border-top:1.5px dashed var(--dash)}
+li:first-child{border-top:0}
+.logo{width:48px;height:48px;display:block;object-fit:contain;margin-top:4px;grid-row:span 2;outline:1px solid var(--edge)}
+h3{margin:0;font-size:17px;line-height:1.6}
+h3 a{text-decoration:none}
+li p{margin:0}
+.what{grid-column:2/-1;color:var(--dim);font-size:15px;line-height:1.7;text-wrap:pretty}
+.links{display:flex;gap:18px;font-size:14px;line-height:27px;white-space:nowrap}
+.star{margin-left:-6px}
+h2,.nw{white-space:nowrap}
+.card{padding:32px 24px 26px}
+.top{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:0 18px;align-items:center}
+.top p{margin:0;font-size:16px;line-height:1.7;text-wrap:balance}
+.card .logo{width:64px;height:64px;margin:0}
+.card .links{align-self:start;font-size:14px;line-height:27px}
+dl{margin:24px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;border-top:1.5px dashed var(--dash);padding-top:22px}
+dt{font-weight:700;line-height:1.6}
+dd{margin:2px 0 0;color:var(--dim);font-size:15px;line-height:1.7;text-wrap:pretty}
+footer{margin-top:56px;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}
+footer p{margin:0}
+@media(max-width:600px){
+main{padding:40px 18px 44px}
+h1 svg{height:64px}
+h1 svg.en{height:30px}
+section{padding:18px 16px 4px;margin-top:52px}
+h2{left:12px}
+li{grid-template-columns:40px minmax(0,1fr);column-gap:14px}
+.logo{width:40px;height:40px}
+.logo{grid-row:span 3}
+.what{order:1}
+.links{grid-column:2;order:2;margin-top:4px}
+.card{padding:28px 16px 20px}
+.top{grid-template-columns:48px minmax(0,1fr);column-gap:14px}
+.card .logo{width:48px;height:48px;align-self:start;margin-top:3px}
+dl{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:18px;padding-top:18px}
+}
+</style>
+<script>
+{
+let l;try{l=localStorage.getItem('lang')}catch{}
+l=l||(/^zh/i.test(navigator.language)?'zh':'en');
+const r=document.documentElement;r.dataset.l=l;r.lang=l==='zh'?'zh-CN':'en';
+}
+</script>
 </head>
 <body>
-<a class="skip-link" href="#works" data-i18n="nav.skip">跳到项目</a>
-<header class="nav" id="nav">
-  <a class="nav-brand" href="#top"><span class="nav-seal" aria-hidden="true"></span>黄锦</a>
-  <nav class="nav-links" aria-label="页面导航" data-i18n-aria="nav.aria">
-    <a href="#works" data-i18n="nav.projects">项目</a>
-    <a href="#contact" data-i18n="nav.contact">联系</a>
-    <div class="language-switch" role="group" aria-label="语言切换" data-i18n-aria="nav.language">
-      <button class="language-button" type="button" data-locale="zh" aria-pressed="true">中</button>
-      <span class="language-divider" aria-hidden="true">/</span>
-      <button class="language-button" type="button" data-locale="en" aria-pressed="false">EN</button>
-    </div>
-    <a class="nav-gh" href="https://github.com/jinhuang712" target="_blank" rel="noopener" aria-label="GitHub">
-      <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-    </a>
-  </nav>
+<main>
+<header>
+<h1><svg class="zh" viewBox="0 0 32 16" role="img" aria-label="黄锦" shape-rendering="crispEdges"><path fill="currentColor" d="M5 0h1v1h-1zM9 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM5 2h1v1h-1zM9 2h1v1h-1zM5 3h1v1h-1zM9 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM7 5h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM11 7h1v1h-1zM3 8h1v1h-1zM7 8h1v1h-1zM11 8h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM3 10h1v1h-1zM7 10h1v1h-1zM11 10h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM11 11h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM4 13h1v1h-1zM10 13h1v1h-1zM3 14h1v1h-1zM11 14h1v1h-1zM2 15h1v1h-1zM12 15h1v1h-1zM20 0h1v1h-1zM27 0h1v1h-1zM20 1h1v1h-1zM26 1h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM19 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM18 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM30 5h1v1h-1zM20 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM20 7h1v1h-1zM27 7h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM27 8h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM28 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM31 9h1v1h-1zM20 10h1v1h-1zM23 10h1v1h-1zM27 10h1v1h-1zM31 10h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM27 11h1v1h-1zM31 11h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM27 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM20 14h1v1h-1zM27 14h1v1h-1zM27 15h1v1h-1z"/></svg><svg class="en" viewBox="0 0 67 10" role="img" aria-label="Huang Jin" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v1h-1zM5 0h1v1h-1zM0 1h1v1h-1zM5 1h1v1h-1zM0 2h1v1h-1zM5 2h1v1h-1zM0 3h1v1h-1zM5 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM0 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM5 6h1v1h-1zM0 7h1v1h-1zM5 7h1v1h-1zM0 8h1v1h-1zM5 8h1v1h-1zM0 9h1v1h-1zM5 9h1v1h-1zM8 0h1v1h-1zM13 0h1v1h-1zM8 1h1v1h-1zM13 1h1v1h-1zM8 2h1v1h-1zM13 2h1v1h-1zM8 3h1v1h-1zM13 3h1v1h-1zM8 4h1v1h-1zM13 4h1v1h-1zM8 5h1v1h-1zM13 5h1v1h-1zM8 6h1v1h-1zM13 6h1v1h-1zM8 7h1v1h-1zM13 7h1v1h-1zM8 8h1v1h-1zM13 8h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM17 1h1v1h-1zM20 1h1v1h-1zM17 2h1v1h-1zM20 2h1v1h-1zM16 3h1v1h-1zM21 3h1v1h-1zM16 4h1v1h-1zM21 4h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM16 6h1v1h-1zM21 6h1v1h-1zM16 7h1v1h-1zM21 7h1v1h-1zM16 8h1v1h-1zM21 8h1v1h-1zM16 9h1v1h-1zM21 9h1v1h-1zM24 0h1v1h-1zM29 0h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM29 1h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM29 2h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM29 3h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM29 4h1v1h-1zM24 5h1v1h-1zM27 5h1v1h-1zM29 5h1v1h-1zM24 6h1v1h-1zM27 6h1v1h-1zM29 6h1v1h-1zM24 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM24 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM24 9h1v1h-1zM29 9h1v1h-1zM33 0h1v1h-1zM34 0h1v1h-1zM35 0h1v1h-1zM36 0h1v1h-1zM32 1h1v1h-1zM37 1h1v1h-1zM32 2h1v1h-1zM37 2h1v1h-1zM32 3h1v1h-1zM32 4h1v1h-1zM32 5h1v1h-1zM35 5h1v1h-1zM36 5h1v1h-1zM37 5h1v1h-1zM32 6h1v1h-1zM37 6h1v1h-1zM32 7h1v1h-1zM37 7h1v1h-1zM32 8h1v1h-1zM36 8h1v1h-1zM37 8h1v1h-1zM33 9h1v1h-1zM34 9h1v1h-1zM35 9h1v1h-1zM37 9h1v1h-1zM47 0h1v1h-1zM48 0h1v1h-1zM49 0h1v1h-1zM50 0h1v1h-1zM51 0h1v1h-1zM49 1h1v1h-1zM49 2h1v1h-1zM49 3h1v1h-1zM49 4h1v1h-1zM49 5h1v1h-1zM49 6h1v1h-1zM45 7h1v1h-1zM49 7h1v1h-1zM45 8h1v1h-1zM49 8h1v1h-1zM46 9h1v1h-1zM47 9h1v1h-1zM48 9h1v1h-1zM54 0h1v1h-1zM55 0h1v1h-1zM56 0h1v1h-1zM57 0h1v1h-1zM58 0h1v1h-1zM56 1h1v1h-1zM56 2h1v1h-1zM56 3h1v1h-1zM56 4h1v1h-1zM56 5h1v1h-1zM56 6h1v1h-1zM56 7h1v1h-1zM56 8h1v1h-1zM54 9h1v1h-1zM55 9h1v1h-1zM56 9h1v1h-1zM57 9h1v1h-1zM58 9h1v1h-1zM61 0h1v1h-1zM66 0h1v1h-1zM61 1h1v1h-1zM62 1h1v1h-1zM66 1h1v1h-1zM61 2h1v1h-1zM62 2h1v1h-1zM66 2h1v1h-1zM61 3h1v1h-1zM63 3h1v1h-1zM66 3h1v1h-1zM61 4h1v1h-1zM63 4h1v1h-1zM66 4h1v1h-1zM61 5h1v1h-1zM64 5h1v1h-1zM66 5h1v1h-1zM61 6h1v1h-1zM64 6h1v1h-1zM66 6h1v1h-1zM61 7h1v1h-1zM65 7h1v1h-1zM66 7h1v1h-1zM61 8h1v1h-1zM65 8h1v1h-1zM66 8h1v1h-1zM61 9h1v1h-1zM66 9h1v1h-1z"/></svg></h1>
+<div class="lang" role="group" aria-label="Language"><button data-set="zh" lang="zh-CN">中文</button><button data-set="en" lang="en">EN</button></div>
 </header>
-
-<main class="page" id="top">
-  <section class="hero">
-    <div class="container hero-content">
-      <h1 class="hero-title"><span class="hero-cn">黄锦</span><span class="hero-latin">Huang Jin</span></h1>
-      <p class="hero-lead" data-i18n="hero.intro">你好，我是黄锦，一名软件工程师，主要做 AI 工具和 Agent 相关的开源项目。</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="https://github.com/jinhuang712" target="_blank" rel="noopener">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub
-        </a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/jinhuang712/" target="_blank" rel="noopener">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>LinkedIn
-        </a>
-      </div>
-      <p class="hero-mail"><span data-i18n="hero.contactLabel">合作、招聘与联系：</span> <a href="mailto:huangjin712@qq.com">huangjin712@qq.com</a></p>
-    </div>
-
-    <div class="marquee" role="region" aria-label="技术关键词" data-i18n-aria="marquee.aria">
-      <div class="marquee-track" aria-hidden="true"></div>
-      <div class="marquee-track marquee-track-reverse" aria-hidden="true"></div>
-    </div>
-  </section>
-
-  <section class="section projects-section" id="works">
-    <div class="container">
-      <h2 class="section-title" data-i18n="projects.title">开源项目</h2>
-      <p class="section-lead" data-i18n="projects.lead">精选的公开项目，按类别分组；带「网站」的项目有在线站点，多数托管在 project.huangjin.online。</p>
-      <nav class="group-nav" aria-label="项目分组" data-i18n-aria="projects.groupsAria">
-        <a href="#group-apps"><span data-i18n="projects.groups.apps">应用与扩展</span><span class="group-count" data-count-for="apps">4</span></a>
-        <a href="#group-claude"><span data-i18n="projects.groups.claude">Claude Code</span><span class="group-count" data-count-for="claude">5</span></a>
-        <a href="#group-pi"><span data-i18n="projects.groups.pi">Pi / PID</span><span class="group-count" data-count-for="pi">6</span></a>
-        <a href="#group-dsh"><span data-i18n="projects.groups.dsh">DeepSeek Harness 插件</span><span class="group-count" data-count-for="dsh">2</span></a>
-      </nav>
-      <div class="project-group" id="group-apps">
-        <h3 class="group-title"><span data-i18n="projects.groups.apps">应用与扩展</span><span class="group-count" data-count-for="apps">4</span></h3>
-        <ul class="project-list" aria-label="应用与扩展" data-i18n-aria="projects.groups.apps">
-          <li class="project-row" data-project="jsonita"><div class="project-head"><div class="project-title"><span class="project-marks" aria-hidden="true"><img class="project-logo" src="assets/brands/jsonita.png" alt=""></span><h4 class="project-name"><a href="https://github.com/jinhuang712/jsonita" target="_blank" rel="noopener">jsonita</a></h4></div><div class="project-links"><a class="project-link project-link-site" href="https://project.huangjin.online/jsonita/" target="_blank" rel="noopener"><span data-i18n="projects.site">网站</span> <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="project-link" href="https://github.com/jinhuang712/jsonita" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><p class="project-desc">macOS 与 Windows 菜单栏 JSON 工具箱：格式化、树状预览、转换与 AI 辅助修复。</p><p class="project-meta">TypeScript · macOS / Windows</p></li>
-          <li class="project-row" data-project="open-tomato"><div class="project-head"><div class="project-title"><span class="project-marks" aria-hidden="true"><img class="project-logo" src="assets/brands/open-tomato.png" alt=""></span><h4 class="project-name"><a href="https://github.com/jinhuang712/open-tomato" target="_blank" rel="noopener">open-tomato</a></h4></div><div class="project-links"><a class="project-link" href="https://github.com/jinhuang712/open-tomato" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><p class="project-desc">macOS 桌面小说写作工具：分层大纲、卡片库、多路审稿，改动经 diff 审批后才落盘。</p><p class="project-meta">TypeScript · macOS</p></li>
-          <li class="project-row" data-project="page-snap"><div class="project-head"><div class="project-title"><span class="project-marks" aria-hidden="true"><img class="project-logo" src="assets/brands/page-snap.svg" alt=""></span><h4 class="project-name"><a href="https://github.com/jinhuang712/page-snap" target="_blank" rel="noopener">page-snap</a></h4></div><div class="project-links"><a class="project-link project-link-site" href="https://project.huangjin.online/page-snap/" target="_blank" rel="noopener"><span data-i18n="projects.site">网站</span> <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="project-link" href="https://github.com/jinhuang712/page-snap" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><p class="project-desc">Chrome 扩展：将网页保存为保真、可供 AI 阅读的 MHTML、单页 HTML 或 ZIP 归档。</p><p class="project-meta">JavaScript · Chrome Extension</p></li>
-          <li class="project-row" data-project="pivi"><div class="project-head"><div class="project-title"><span class="project-marks" aria-hidden="true"><img class="project-logo" src="assets/brands/pivi.png" alt=""></span><h4 class="project-name"><a href="https://github.com/jinhuang712/pivi" target="_blank" rel="noopener">pivi</a></h4></div><div class="project-links"><a class="project-link" href="https://github.com/jinhuang712/pivi" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><p class="project-desc">面向电竞开黑场景的桌面语音应用，基于 Tauri、React 与 Rust，采用本地优先架构。</p><p class="project-meta">TypeScript · Tauri / React / Rust</p></li>
-        </ul>
-      </div>
-      <div class="project-group" id="group-claude">
-        <h3 class="group-title"><span data-i18n="projects.groups.claude">Claude Code</span><span class="group-count" data-count-for="claude">5</span></h3>
-        <ul class="project-list" aria-label="Claude Code" data-i18n-aria="projects.groups.claude">
-          <li class="project-row" data-project="claude-code-super-statusline"><div class="project-head"><div class="project-title"><span class="project-marks" aria-hidden="true"><img class="project-logo" src="assets/brands/claude.svg" alt=""></span><h4 class="project-name"><a href="https://github.com/jinhuang712/claude-code-super-statusline" target="_blank" rel="noopener">claude-code-super-statusline</a></h4></div><div class="project-links"><a class="project-link project-link-site" href="https://jinhuang712.github.io/claude-code-super-statusline/" target="_blank" rel="noopener"><span data-i18n="projects.site">网站</span> <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="project-link" href="https://github.com/jinhuang712/claude-code-super-statusline" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><p class="project-desc">在浏览器里设计的 Claude Code 状态栏：选一个预设，拖拽组件，对着真实会话实时重绘。</p><p class="project-meta">TypeScript · Claude Code Plugin</p></li>
-          <li class="project-row" data-project="claude-code-broom"><div class="project-head"><div class="project-title"><span class="project-marks" aria-hidden="true"><img class="project-logo" src="assets/brands/claude.svg" alt=""></span><h4 class="project-name"><a href="https://github.com/jinhuang712/claude-code-broom" target="_blank" rel="noopener">claude-code-broom</a></h4></div><div class="project-links"><a class="project-link" href="https://github.com/jinhuang712/claude-code-broom" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><p class="project-desc">Claude Code 的自动代码卫生：补齐格式化、Lint、类型检查与语言服务器，并在合适的时机清扫改动。</p><p class="project-meta">Python · Claude Code Plugin</p></li>
-          <li class="project-row" data-project="claude-code-queue"><div class="project-head"><div class="project-title"><span class="project-marks" aria-hidden="true"><img class="project-logo" src="assets/brands/claude.svg" alt=""></span><h4 class="project-name"><a href="https://github.com/jinhuang712/claude-code-queue" target="_blank" rel="noopener">claude-code-queue</a></h4></div><div class="project-links"><a class="project-link project-link-site" href="https://project.huangjin.online/claude-code-queue/" target="_blank" rel="noopener"><span data-i18n="projects.site">网站</span> <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="project-link" href="https://github.com/jinhuang712/claude-code-queue" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><p class="project-desc">Claude Code 提示队列：/queue 将消息延后至当前轮次结束后按会话 FIFO 处理。</p><p class="project-meta">Claude Code Plugin</p></li>
-          <li class="project-row" data-project="claude-code-worktree"><div class="project-head"><div class="project-title"><span class="project-marks" aria-hidden="true"><img class="project-logo" src="assets/brands/claude.svg" alt=""></span><h4 class="project-name"><a href="https://github.com/jinhuang712/claude-code-worktree" target="_blank" rel="noopener">claude-code-worktree</a></h4></div><div class="project-links"><a class="project-link" href="https://github.com/jinhuang712/claude-code-worktree" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><p class="project-desc">会话原生的 git worktree：/wt:worktree 只带走本会话的改动，/wt:land 变基、解冲突并合回原分支。</p><p class="project-meta">Python · Claude Code Plugin</p></li>
-          <li class="project-row" data-project="claude-code-clip"><div class="project-head"><div class="project-title"><span class="project-marks" aria-hidden="true"><img class="project-logo" src="assets/brands/claude.svg" alt=""></span><h4 class="project-name"><a href="https://github.com/jinhuang712/claude-code-clip" target="_blank" rel="noopener">claude-code-clip</a></h4></div><div class="project-links"><a class="project-link" href="https://github.com/jinhuang712/claude-code-clip" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><p class="project-desc">将文件写入 macOS 剪贴板的工具，提供终端 clip 命令和 Claude Code 的 /clip。</p><p class="project-meta">Shell · macOS</p></li>
-        </ul>
-      </div>
-      <div class="project-group" id="group-pi">
-        <h3 class="group-title"><span data-i18n="projects.groups.pi">Pi / PID</span><span class="group-count" data-count-for="pi">6</span></h3>
-        <ul class="project-list" aria-label="Pi / PID" data-i18n-aria="projects.groups.pi">
-          <li class="project-row" data-project="pid"><div class="project-head"><div class="project-title"><span class="project-marks" aria-hidden="true"><img class="project-logo project-logo-wide" src="assets/brands/pid.svg" alt=""></span><h4 class="project-name"><a href="https://github.com/jinhuang712/pid" target="_blank" rel="noopener">pid</a></h4></div><div class="project-links"><a class="project-link" href="https://github.com/jinhuang712/pid" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><p class="project-desc">Pi 的桌面图形前端：直接托管 Pi 自身运行时，共用会话与配置，补上层级、导航、搜索与跨会话引用。</p><p class="project-meta">TypeScript · Desktop</p></li>
-          <li class="project-row" data-project="pid-footer"><div class="project-head"><div class="project-title"><span class="project-marks" aria-hidden="true"><img class="project-logo project-logo-wide" src="assets/brands/pid.svg" alt=""></span><h4 class="project-name"><a href="https://github.com/jinhuang712/pid-footer" target="_blank" rel="noopener">pid-footer</a></h4></div><div class="project-links"><a class="project-link" href="https://github.com/jinhuang712/pid-footer" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><p class="project-desc">可配置的 Pi 多行 Footer，提供本地指标、语义化展示、交互设置及可选的服务商用量监控。</p><p class="project-meta">TypeScript · Pi Extension</p></li>
-          <li class="project-row" data-project="pid-view"><div class="project-head"><div class="project-title"><span class="project-marks" aria-hidden="true"><img class="project-logo project-logo-wide" src="assets/brands/pid.svg" alt=""></span><h4 class="project-name"><a href="https://github.com/jinhuang712/pid-view" target="_blank" rel="noopener">pid-view</a></h4></div><div class="project-links"><a class="project-link" href="https://github.com/jinhuang712/pid-view" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><p class="project-desc">为纯文本模型提供显式 view 工具，并把图像路由给视觉模型的 Pi 扩展。</p><p class="project-meta">TypeScript · Pi Extension</p></li>
-          <li class="project-row" data-project="pid-mcp"><div class="project-head"><div class="project-title"><span class="project-marks" aria-hidden="true"><img class="project-logo project-logo-wide" src="assets/brands/pid.svg" alt=""></span><h4 class="project-name"><a href="https://github.com/jinhuang712/pid-mcp" target="_blank" rel="noopener">pid-mcp</a></h4></div><div class="project-links"><a class="project-link" href="https://github.com/jinhuang712/pid-mcp" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><p class="project-desc">Pi 的 MCP 能力加载器：每个 MCP 工具都是原生 Pi 工具，经 mcp_search 按需激活。</p><p class="project-meta">TypeScript · Pi Extension</p></li>
-          <li class="project-row" data-project="pid-lite-web"><div class="project-head"><div class="project-title"><span class="project-marks" aria-hidden="true"><img class="project-logo project-logo-wide" src="assets/brands/pid.svg" alt=""></span><h4 class="project-name"><a href="https://github.com/jinhuang712/pid-lite-web" target="_blank" rel="noopener">pid-lite-web</a></h4></div><div class="project-links"><a class="project-link" href="https://github.com/jinhuang712/pid-lite-web" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><p class="project-desc">轻量、免密钥的 Pi 网页搜索与抓取扩展，严格限制单次调用占用的上下文。</p><p class="project-meta">TypeScript · Pi Extension</p></li>
-          <li class="project-row" data-project="pid-worktree"><div class="project-head"><div class="project-title"><span class="project-marks" aria-hidden="true"><img class="project-logo project-logo-wide" src="assets/brands/pid.svg" alt=""></span><h4 class="project-name"><a href="https://github.com/jinhuang712/pid-worktree" target="_blank" rel="noopener">pid-worktree</a></h4></div><div class="project-links"><a class="project-link" href="https://github.com/jinhuang712/pid-worktree" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><p class="project-desc">Pi 的 git worktree 流程扩展：/worktree 隔离到关联工作树，/land 以线性历史合回。</p><p class="project-meta">TypeScript · Pi Extension</p></li>
-        </ul>
-      </div>
-      <div class="project-group" id="group-dsh">
-        <h3 class="group-title"><span data-i18n="projects.groups.dsh">DeepSeek Harness 插件</span><span class="group-count" data-count-for="dsh">2</span></h3>
-        <ul class="project-list" aria-label="DeepSeek Harness 插件" data-i18n-aria="projects.groups.dsh">
-          <li class="project-row" data-project="dsh-survey"><div class="project-head"><div class="project-title"><span class="project-marks" aria-hidden="true"><img class="project-logo" src="assets/brands/dsh.svg" alt=""></span><h4 class="project-name"><a href="https://github.com/jinhuang712/dsh-survey" target="_blank" rel="noopener">dsh-survey</a></h4></div><div class="project-links"><a class="project-link" href="https://github.com/jinhuang712/dsh-survey" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><p class="project-desc">DeepSeek Harness 批量问卷插件，支持多种问题类型与提交后的回顾。</p><p class="project-meta">JavaScript · DSH Plugin</p></li>
-          <li class="project-row" data-project="dsh-session-link"><div class="project-head"><div class="project-title"><span class="project-marks" aria-hidden="true"><img class="project-logo" src="assets/brands/dsh.svg" alt=""></span><h4 class="project-name"><a href="https://github.com/jinhuang712/dsh-session-link" target="_blank" rel="noopener">dsh-session-link</a></h4></div><div class="project-links"><a class="project-link" href="https://github.com/jinhuang712/dsh-session-link" target="_blank" rel="noopener">GitHub <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><p class="project-desc">DeepSeek Harness 插件：链接并读取 DSH 会话，将会话内容转为可读文本。</p><p class="project-meta">JavaScript · DSH Plugin</p></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="contact">
-    <div class="container">
-      <div class="contact-panel">
-        <h2 class="contact-title" data-i18n="contact.title">保持联系</h2>
-        <p class="contact-lead" data-i18n="contact.lead">无论是合作、机会，还是只是打个招呼。</p>
-        <div class="contact-cta">
-          <a class="btn btn-invert" href="mailto:huangjin712@qq.com"><span data-i18n="contact.email">发邮件</span>
-            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4,12 L12,4 M5.5,4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="btn btn-outline" href="https://github.com/jinhuang712" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn btn-outline" href="https://www.linkedin.com/in/jinhuang712/" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container footer-inner"><span class="footer-name">黄锦 Huang Jin</span><span class="footer-meta"><a href="https://project.huangjin.online" target="_blank" rel="noopener">project.huangjin.online</a> · © 2026</span></div>
-  </footer>
+<p class="intro"><span class="zh">你好，我是黄锦，一名软件工程师，主要做 AI 工具和 Agent 相关的开源项目。</span><span class="en">Hi, I’m Huang Jin, a software engineer building open-source tools for AI agents and developers.</span></p>
+<p class="contact"><a href="https://github.com/jinhuang712">GitHub</a><a href="https://www.linkedin.com/in/jinhuang712/">LinkedIn</a><a href="mailto:huangjin712@qq.com">huangjin712@qq.com</a></p>
+<p class="total"><span class="zh">GitHub 累计获得</span><span class="en">Earned on GitHub:</span> ★ <b id="total">20</b></p>
+<section class="card"><h2>gotato</h2>
+<div class="top"><img class="logo" src="assets/logos/gotato.svg" alt=""><p><span class="zh"><span class="nw">AI native harness，</span><span class="nw">极致高效、持久、并行，</span><span class="nw">灵活且全能，</span><span class="nw">纯 Go 编写。</span></span><span class="en">AI Native Harness for extreme efficiency, durability, and parallelism, with versatile flexibility and capability. Written in pure Go.</span></p><p class="links"><a href="https://project.huangjin.online/gotato/"><span class="zh">网站</span><span class="en">Site</span></a><a href="https://github.com/jinhuang712/gotato">GitHub</a><span class="star" data-repo="gotato" hidden>★ <b>0</b></span></p></div>
+<dl><div><dt>Agent as a Service</dt><dd><span class="zh">任何服务都能变成 agent，agent 本身也像一个轻量服务那样运行。</span><span class="en">Any service can become an agent, and the agent runs like a lightweight service.</span></dd></div><div><dt>Sub-agent as a Tool Call</dt><dd><span class="zh">启动、引导和查看子 agent，都只是一次普通的工具调用。</span><span class="en">Starting, steering and reading a sub-agent are all ordinary tool calls.</span></dd></div><div><dt>Durable on day 1</dt><dd><span class="zh">每一步先写入存储，再执行下一步。实例崩溃后，会话由另一个实例继续。</span><span class="en">Every step is written to the store before the next begins. After a crash, another instance picks the session up.</span></dd></div><div><dt>Nearly free in parallel</dt><dd><span class="zh">一个会话只是一个 goroutine，不启动新进程，空闲时不占内存。</span><span class="en">A session is a goroutine. It starts no process, and it leaves memory when idle.</span></dd></div></dl></section>
+<section class="card"><h2>pmo</h2>
+<div class="top"><img class="logo" src="assets/logos/pmo.svg" alt="" style="background:#111113"><p><span class="zh">面向复杂工程与长期迭代的 AI 原生项目管理。</span><span class="en">pmo is the AI-native way of managing complex projects and builds</span></p><p class="links"><a href="https://project.huangjin.online/pmo/"><span class="zh">网站</span><span class="en">Site</span></a><a href="https://github.com/jinhuang712/pmo">GitHub</a><span class="star" data-repo="pmo" hidden>★ <b>0</b></span></p></div>
+<dl><div><dt><span class="zh">计划是仓库里的一个文件</span><span class="en">The plan is one file in git</span></dt><dd><span class="zh">目标、路线图、问题和文档都在里面，git 按条目合并并行分支。</span><span class="en">Goals, roadmap, issues and docs live in it, and git merges parallel branches item by item.</span></dd></div><div><dt><span class="zh">agent 维护，人来决定</span><span class="en">Agents maintain it, people decide</span></dt><dd><span class="zh">agent 用命令查询和更新，人在离线面板上审阅路线图和决策。</span><span class="en">Agents query and update it with commands. People review the roadmap and decisions on an offline dashboard.</span></dd></div><div><dt><span class="zh">完成要有证明</span><span class="en">Done needs proof</span></dt><dd><span class="zh">每项工作都附带验证依据。前提变了，过期的结论会被标出来。</span><span class="en">Every finished item carries its evidence, and stale proof is flagged when a prerequisite changes.</span></dd></div><div><dt><span class="zh">能运行命令的 agent 都能用</span><span class="en">For any agent with a shell</span></dt><dd><span class="zh">例如 Claude Code、Codex、Cursor、Antigravity 和 Gemini CLI。</span><span class="en">Claude Code, Codex, Cursor, Antigravity and Gemini CLI, for example.</span></dd></div></dl></section>
+<section class="card"><h2>grafical</h2>
+<div class="top"><img class="logo" src="assets/logos/grafical.svg" alt=""><p><span class="zh">面向 agents 的 AI native 画图方式</span><span class="en">A diagram CLI tool that is AI native for agents</span></p><p class="links"><a href="https://project.huangjin.online/grafical/"><span class="zh">网站</span><span class="en">Site</span></a><a href="https://github.com/jinhuang712/grafical">GitHub</a><span class="star" data-repo="grafical" hidden>★ <b>0</b></span></p></div>
+<dl><div><dt><span class="zh">agent 不写坐标</span><span class="en">The agent never gives a coordinate</span></dt><dd><span class="zh">agent 只说明有哪些节点和连线，位置、间距和走线由 grafical 计算。</span><span class="en">It says which nodes and edges there are. grafical works out positions, spacing and routes.</span></dd></div><div><dt><span class="zh">每次一小步，每步都检查</span><span class="en">Small, checked steps</span></dt><dd><span class="zh">一次改动就是一条命令。出错时当场拒绝，并说明原因。</span><span class="en">Every change is one command. A mistake is refused at once, with the facts to fix it.</span></dd></div><div><dt><span class="zh">只改动提到的部分</span><span class="en">Only what it named changes</span></dt><dd><span class="zh">增加一个节点，其余内容保持原来的层级和顺序。</span><span class="en">Add a node, and the others keep their layers and their order.</span></dd></div><div><dt><span class="zh">图也是仓库里的文件</span><span class="en">The diagram is a file in git</span></dt><dd><span class="zh">同一个文件在任何机器上都生成相同的 SVG 和 PNG。</span><span class="en">The same file gives the same SVG and PNG on any machine.</span></dd></div></dl></section>
+<section><h2><span class="zh">插件</span><span class="en">Plugins</span></h2>
+<ul>
+<li>
+<img class="logo" src="assets/logos/broom.png" alt="" style="background:#fff">
+<h3><a href="https://project.huangjin.online/broom/">broom</a></h3>
+<p class="links"><a href="https://project.huangjin.online/broom/"><span class="zh">网站</span><span class="en">Site</span></a><a href="https://github.com/jinhuang712/claude-code-broom">GitHub</a><span class="star" data-repo="claude-code-broom" hidden>★ <b>0</b></span></p>
+<p class="what"><span class="zh">Claude Code 插件，在合适的时机对代码做格式化、lint 和类型检查。</span><span class="en">A Claude Code plugin that keeps your code formatted, linted and type-checked at the right time.</span></p>
+</li>
+<li>
+<img class="logo" src="assets/logos/i-am-overwhelmed.svg" alt="">
+<h3><a href="https://project.huangjin.online/i-am-overwhelmed/">i-am-overwhelmed</a></h3>
+<p class="links"><a href="https://project.huangjin.online/i-am-overwhelmed/"><span class="zh">网站</span><span class="en">Site</span></a><a href="https://github.com/jinhuang712/i-am-overwhelmed">GitHub</a><span class="star" data-repo="i-am-overwhelmed">★ <b>3</b></span></p>
+<p class="what"><span class="zh">被回复淹没了？解药在这里！我过载了！</span><span class="en">Overwhelmed by replies? Here's the cure! 我过载了！</span></p>
+</li>
+<li>
+<img class="logo" src="assets/logos/claude-super-statusline.svg" alt="" style="background:#1f1e1c">
+<h3><a href="https://jinhuang712.github.io/claude-super-statusline/">super-statusline</a></h3>
+<p class="links"><a href="https://jinhuang712.github.io/claude-super-statusline/"><span class="zh">网站</span><span class="en">Site</span></a><a href="https://github.com/jinhuang712/claude-super-statusline">GitHub</a><span class="star" data-repo="claude-super-statusline" hidden>★ <b>0</b></span></p>
+<p class="what"><span class="zh">高度可定制的漂亮状态栏，适用于 Claude Code 和 Claude 桌面应用，在网页界面里设计。</span><span class="en">A SUPER customizable &amp; pretty statusline for Claude — in Claude Code and the Claude desktop app — designed in a Web UI.</span></p>
+</li>
+<li>
+<img class="logo" src="assets/logos/dsh-survey.svg" alt="">
+<h3><a href="https://project.huangjin.online/dsh-survey/">dsh-survey</a></h3>
+<p class="links"><a href="https://project.huangjin.online/dsh-survey/"><span class="zh">网站</span><span class="en">Site</span></a><a href="https://github.com/jinhuang712/dsh-survey">GitHub</a><span class="star" data-repo="dsh-survey">★ <b>6</b></span></p>
+<p class="what"><span class="zh">DeepSeek Harness 的问卷式批量提问插件：一次 10 个以上问题（单选、多选、是否、对比、开放题），每题可跳过，全屏弹层，提交后双栏回顾。</span><span class="en">Questionnaire-style batch questioning plugin for DeepSeek Harness: 10+ questions at once (single/multi/yes-no toggle/compare/open), per-question skip, fullscreen overlay, two-column recap after submit</span></p>
+</li>
+</ul></section>
+<section><h2><span class="zh">命令行工具</span><span class="en">Command-line tools</span></h2>
+<ul>
+<li>
+<img class="logo" src="assets/logos/qq-music-cli.svg" alt="">
+<h3><a href="https://project.huangjin.online/qq-music-cli/">qq-music-cli</a></h3>
+<p class="links"><a href="https://project.huangjin.online/qq-music-cli/"><span class="zh">网站</span><span class="en">Site</span></a><a href="https://github.com/jinhuang712/qq-music-cli">GitHub</a><span class="star" data-repo="qq-music-cli">★ <b>5</b></span></p>
+<p class="what"><span class="zh">让 AI 帮你打理 QQ 音乐歌单的非官方命令行工具与 agent 插件</span><span class="en">An unofficial command-line tool and agent plugin that lets AI look after your QQ Music playlists</span></p>
+</li>
+<li>
+<img class="logo" src="assets/logos/quark-cli.svg" alt="">
+<h3><a href="https://project.huangjin.online/quark-cli/">quark-cli</a></h3>
+<p class="links"><a href="https://project.huangjin.online/quark-cli/"><span class="zh">网站</span><span class="en">Site</span></a><a href="https://github.com/jinhuang712/quark-cli">GitHub</a><span class="star" data-repo="quark-cli" hidden>★ <b>0</b></span></p>
+<p class="what"><span class="zh">给 agent 用的夸克网盘命令行</span><span class="en">A command line for Quark cloud drive, made for agents</span></p>
+</li>
+<li>
+<img class="logo" src="assets/logos/fanqie-cli.svg" alt="">
+<h3><a href="https://project.huangjin.online/fanqie-cli/">fanqie-cli</a></h3>
+<p class="links"><a href="https://project.huangjin.online/fanqie-cli/"><span class="zh">网站</span><span class="en">Site</span></a><a href="https://github.com/jinhuang712/fanqie-cli">GitHub</a><span class="star" data-repo="fanqie-cli">★ <b>2</b></span></p>
+<p class="what"><span class="zh">番茄小说命令行：搜索、榜单、分类库、书籍详情、目录、正文，给 Agent 和脚本用</span><span class="en">A command line for Fanqie Novel: search, rankings, category library, book details, contents and chapters, for agents and scripts</span></p>
+</li>
+</ul></section>
+<section><h2><span class="zh">流放之路 2</span><span class="en">Path of Exile 2</span></h2>
+<ul>
+<li>
+<img class="logo" src="assets/logos/poe2-dashuai-filter.png" alt="" style="background:#17140C">
+<h3><a href="https://huangjin.online/poe2/dashuai-filter/"><span class="zh">大帅过滤器</span><span class="en">Dashuai Filter</span></a></h3>
+<p class="links"><a href="https://huangjin.online/poe2/dashuai-filter/"><span class="zh">网站</span><span class="en">Site</span></a><a href="https://github.com/jinhuang712/poe2-dashuai-filter">GitHub</a><span class="star" data-repo="poe2-dashuai-filter" hidden>★ <b>0</b></span></p>
+<p class="what"><span class="zh">一款简单清晰的流放之路2国服过滤器</span><span class="en">A simple, clear loot filter for Path of Exile 2 on the China server</span></p>
+</li>
+<li>
+<img class="logo" src="assets/logos/poe2-open-skill-tree.png" alt="" style="background:#0B0D14">
+<h3><a href="https://huangjin.online/poe2/skill-tree/"><span class="zh">天赋模拟器</span><span class="en">Skill Tree Planner</span></a></h3>
+<p class="links"><a href="https://huangjin.online/poe2/skill-tree/"><span class="zh">网站</span><span class="en">Site</span></a><a href="https://github.com/jinhuang712/poe2-open-skill-tree">GitHub</a><span class="star" data-repo="poe2-open-skill-tree" hidden>★ <b>0</b></span></p>
+<p class="what"><span class="zh">《流放之路：降临》（流放之路2 国服）天赋模拟器，天赋的名称和效果取自国服客户端。点好的天赋可以导出成一个网页文件，朋友双击就能打开。</span><span class="en">A passive tree planner for Path of Exile 2 on the China server, with passive names and effects taken from the China client. A finished build exports as a web page file that friends open with a double-click.</span></p>
+</li>
+</ul></section>
+<footer><p><span class="zh">其他项目见</span><span class="en">More projects on</span> <a href="https://github.com/jinhuang712?tab=repositories">GitHub</a><span class="zh">。</span><span class="en">.</span></p><p>© 2026 <span class="zh">黄锦</span><span class="en">Huang Jin</span></p></footer>
 </main>
-
-<script src="js/main.js?v=20260926d" defer></script>
+<script>
+{
+const root=document.documentElement,btns=document.querySelectorAll('[data-set]');
+const show=l=>{root.dataset.l=l;root.lang=l==='zh'?'zh-CN':'en';btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l))};
+btns.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.set);try{localStorage.setItem('lang',b.dataset.set)}catch{}}));
+show(root.dataset.l);
+// live stars; the numbers in the HTML stay when GitHub cannot be reached
+(async()=>{
+const all=[];
+for(let p=1,a;;p++){
+const r=await fetch(`https://api.github.com/users/jinhuang712/repos?per_page=100&page=${p}`);
+if(!r.ok)return;
+all.push(...a=await r.json());
+if(a.length<100)break;
+}
+const n=new Map(all.map(r=>[r.name,r.stargazers_count]));
+document.querySelectorAll('.star').forEach(s=>{const c=n.get(s.dataset.repo);if(c===undefined)return;s.querySelector('b').textContent=c;s.hidden=!c});
+document.getElementById('total').textContent=all.reduce((t,r)=>t+(r.fork?0:r.stargazers_count),0);
+})().catch(()=>{});
+}
+</script>
 </body>
 </html>

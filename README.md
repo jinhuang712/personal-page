@@ -5,7 +5,7 @@
 ## 本地预览
 
 ```bash
-cd ~/dev/projects/personal-page
+cd ~/dev/personal/personal-page
 python3 -m http.server 8000
 # 打开 http://localhost:8000
 ```
@@ -13,45 +13,36 @@ python3 -m http.server 8000
 ## 页面结构
 
 ```text
-Hero（姓名、普通自我介绍、GitHub / LinkedIn / 邮箱）
-  → 技术关键词滚带
-  → 开源项目清单
-  → 联系区
+姓名、一句话介绍、GitHub / LinkedIn / 邮箱、GitHub 累计星数
+  → gotato、pmo、grafical 各一张卡片
+  → 插件
+  → 命令行工具
+  → 流放之路 2
 ```
 
-页面只维护中文和英文两种语言：首次根据浏览器语言选择；点击导航中的「中 / EN」后会记住选择。
+主页是一个文件：`index.html`，样式和脚本都写在里面。`assets/logos/` 放项目 logo，`assets/fonts/` 放字体。字体不从 Google 加载，因为在中国大陆可能打不开。
+
+页面有中文和英文两版：首次按浏览器语言选择，点「中文 / EN」后记住选择。同一句话的两种语言写在一起，前一个 `span` 是 `zh`，后一个是 `en`。改一种语言时，另一种一起改。
 
 ## 更新内容
 
-所有双语文案、技术关键词和项目说明都集中在：
+- **项目描述**：用 GitHub 仓库描述的原文，另一种语言是它的翻译。改仓库描述时，这里一起改。
+- **星数**：打开网页时从 GitHub 读取。`index.html` 里写着的数字只在读不到时显示，0 星不显示。累计星数不算 fork。
+- **新增项目**：在对应分组里复制一条 `li`，换掉 logo、名称、链接和两种语言的描述，再把 `data-repo` 改成仓库名。
+- **网站链接**：没有网站的项目只放 GitHub 链接。
 
-```text
-js/main.js → const copy = { zh: ..., en: ... }
-```
-
-- 修改自我介绍：`hero.intro`
-- 修改技术关键词：`marquee.rows`（两行，分别对应两条反向滚动的关键词带）
-- 修改项目说明：`projects.<项目名>.meta` 和 `projects.<项目名>.desc`
-- 修改联系区文案：`contact`
-
-新增项目时，需要同时：
-
-1. 在 `index.html` 对应分组（`.project-group`）的 `.project-list` 里新增一条 `li.project-row`（项目名链接到 GitHub；右侧 `.project-links` 放「网站」与「GitHub」两个链接，没有站点的只放 GitHub）；
-2. 在 `js/main.js` 的 `zh.projects` 与 `en.projects` 均补上对应的 `meta` / `desc`；
-3. 把项目加入 `projectOrder` 的合适位置（人工精选顺序）；分组数量由脚本自动统计。
-
-## 项目站点（project.huangjin.online）
-
-各项目自己的 GitHub Pages 内容统一聚合到 [jinhuang712/projects](https://github.com/jinhuang712/projects)，
-按 `https://project.huangjin.online/<项目名>/` 提供访问。给项目加站点链接时，先在该仓库的 `sites.json` 登记，再在本页的 `.project-links` 中添加「网站」链接。
-
-项目清单是精选展示：Fork 与明确不对外展示的仓库不列出。
+项目清单是精选展示，共 12 个。Fork 与明确不对外展示的仓库不列出。
 
 未确认的经历、教育、推荐语和简历不要以占位内容发布；有真实内容后再加区块。
 
+## 项目站点（project.huangjin.online）
+
+各项目的网页统一聚合到 [jinhuang712/projects](https://github.com/jinhuang712/projects)，
+按 `https://project.huangjin.online/<项目名>/` 提供访问。给项目加网站链接时，先在该仓库的 `sites.json` 登记，再在主页加「网站」链接。
+
 ## 大帅过滤器介绍页
 
-`poe2/dashuai-filter/` 是独立页面，地址 https://huangjin.online/poe2/dashuai-filter/ ，主页不放入口，样式也不跟主页走。
+`poe2/dashuai-filter/` 是独立页面，地址 https://huangjin.online/poe2/dashuai-filter/ ，主页的「流放之路 2」里有入口，样式不跟主页走。
 
 - `index.html` 是手写的；`installer.exe`、`filters.zip` 和 `data.json` 由工具生成，不要手改。
 - 更新市价或过滤器后，在 `~/dev/games/poe2-dashuai-filter` 运行下面的命令。它更新本页的文件和 `share.png`，提交并推送，再更新其他下载处：
@@ -71,7 +62,7 @@ bash publish/release.sh
 
 ## 天赋模拟器
 
-`poe2/skill-tree/` 是独立页面，地址 https://huangjin.online/poe2/skill-tree/ ，主页不放入口。
+`poe2/skill-tree/` 是独立页面，地址 https://huangjin.online/poe2/skill-tree/ ，主页的「流放之路 2」里有入口。
 
 - 整个文件夹由 [poe2-open-skill-tree](https://github.com/jinhuang712/poe2-open-skill-tree) 生成，不要手改。更新时在 `~/dev/games/poe2/poe2-open-skill-tree` 运行下面的命令，再提交并推送：
 
@@ -90,8 +81,6 @@ go run ./cmd/poe2-tree site ~/dev/personal/personal-page/poe2/skill-tree https:/
 - 更新攻略的方法写在 `~/dev/games/poe2/AGENTS.md`。
 
 ## 发布
-
-改动 `css/style.css` 或 `js/main.js` 后，同时更新 `index.html` 里引用的 `?v=` 版本号，避免浏览器沿用缓存的旧文件。
 
 GitHub Pages 从 `main` 分支发布，`git push origin main` 即上线。
 

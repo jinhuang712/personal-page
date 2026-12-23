@@ -78,6 +78,19 @@ python3 poe2.py site ~/dev/personal/personal-page/poe2/skill-tree https://huangj
 - 图像在 `art/`，网页只加载所选职业的图像。图像没有变化时，更新只让仓库增加约 1 MB。
 - `share.jpg` 是分享时的封面图。
 
+## 骨矛穿刺攻略
+
+`poe2/bd/gumao-chuanci/` 是独立页面，地址 https://huangjin.online/poe2/bd/gumao-chuanci/ ，主页不放入口。
+
+- 整个文件夹由工具生成，不要手改。更新时在 `~/dev/games/poe2` 运行下面的命令，再提交并推送：
+
+```bash
+python3 bd/骨矛穿刺/make_guide.py --site ~/dev/personal/personal-page/poe2/bd/gumao-chuanci https://huangjin.online/poe2/bd/gumao-chuanci/
+```
+
+- 图片在 `art/`，完整天赋树在 `tree.html`，读者点开时才加载。
+- `share.jpg` 是分享时的封面图。
+
 ## 发布
 
 改动 `css/style.css` 或 `js/main.js` 后，同时更新 `index.html` 里引用的 `?v=` 版本号，避免浏览器沿用缓存的旧文件。

@@ -92,15 +92,22 @@ h2 { font-size: clamp(29px, 3.4vw, 38px); line-height: 1.35; }
 .lit b { display: block; position: relative; margin-top: 16px; font-size: 18px; font-weight: 600; }
 .lit small { display: block; position: relative; color: var(--on-coal); font-size: 14px; }
 /* 金字塔：每层是一个价值档位。--top 和 --base 是这一层顶边和底边的宽度，由脚本填 */
-.pyramid { --layer: 72px; --scale: .47; margin-top: 22px; }
+.pyramid { --layer: 72px; --scale: .47; --crown: .44; --split: 22px; margin-top: 16px; }
 .tier { display: grid; grid-template-columns: 150px 1fr 110px; align-items: center; border-bottom: 1px solid #2b3036; }
 .tier .note, .tier .number { color: #eceef0; font-size: 18px; font-weight: 600; white-space: nowrap; }
 .tier .number { font-size: 24px; text-align: right; line-height: 1.2; }
 .tier small { margin-left: 4px; color: var(--on-coal); font-size: 14px; font-weight: 400; }
 .slab { position: relative; height: var(--layer); }
 .face { position: absolute; inset: 0; background: var(--face); clip-path: polygon(calc(50% - var(--top) / 2) 0, calc(50% + var(--top) / 2) 0, calc(50% + var(--base) / 2) 100%, calc(50% - var(--base) / 2) 100%); }
-.inside { position: absolute; inset: 0; display: grid; align-content: center; }
-.inside .row { flex-wrap: nowrap; justify-content: center; }
+/* 每层以中线分开：左边通货，右边装备，都从中间往外放 */
+.face::after { content: ""; position: absolute; inset: 0 auto 0 50%; width: 6px; margin-left: -3px; background: var(--coal); }
+.inside { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--split); }
+.inside .row { flex-wrap: nowrap; }
+.inside .row:first-child { flex-direction: row-reverse; }
+.kinds { border: 0; }
+.kinds .slab { height: 34px; }
+.kinds .inside { color: #cdd2d7; font-size: 16px; }
+.kinds .inside span:first-child { text-align: right; }
 .tag[hidden] { display: none; }
 .rest { margin: 64px 0 0; font-size: 20px; font-weight: 600; }
 h2 + .rest { margin-top: 14px; }
@@ -132,6 +139,18 @@ footer { padding-top: 0; padding-bottom: 40px; color: var(--on-stone); font-size
 }
 @media (min-width: 1181px) { #cover { --scale: .64; min-height: 330px; } }
 @media (max-width: 860px) {
+  .pyramid { --layer: 56px; --scale: .35; --crown: .6; --split: 14px; margin-top: 12px; }
+  .face::after { width: 4px; margin-left: -2px; }
+  .kinds .slab { grid-area: 1 / 2; height: 28px; }
+  .tier { grid-template-columns: 96px 1fr; grid-template-rows: 1fr 1fr; }
+  .tier .note, .tier .number { font-size: 14px; line-height: 1.35; }
+  .tier.kinds { grid-template-rows: auto; }
+  .tier .note { align-self: end; }
+  .tier .number { grid-area: 2 / 1; align-self: start; color: var(--on-coal); font-weight: 400; text-align: left; }
+  .slab { grid-area: 1 / 2 / 3 / 3; }
+  .up { display: none; }
+  .tier small { margin-left: 2px; font-size: 12px; }
+  .inside .row { gap: 4px; }
   .piles { grid-template-columns: 1fr 1fr; }
   .piles > :first-child { grid-row: span 2; }
   ol { grid-template-columns: 1fr; gap: 26px; }
@@ -150,22 +169,17 @@ footer { padding-top: 0; padding-bottom: 40px; color: var(--on-stone); font-size
   .lit .pool { width: 170px; height: 76px; margin-left: -85px; }
   .lit b { margin-top: 10px; font-size: 16px; }
   .lit small { font-size: 13px; }
-  .pyramid { --layer: 50px; --scale: .335; margin-top: 16px; }
-  .tier { grid-template-columns: 76px 1fr; grid-template-rows: 1fr 1fr; }
-  .tier .note, .tier .number { font-size: 12px; line-height: 1.35; }
-  .tier .note { align-self: end; }
-  .tier .number { grid-area: 2 / 1; align-self: start; color: var(--on-coal); font-weight: 400; text-align: left; }
-  .slab { grid-area: 1 / 2 / 3 / 3; }
-  .up { display: none; }
-  .tier small { margin-left: 2px; font-size: 12px; }
-  .inside .row { gap: 5px; }
+  .pyramid { --layer: 50px; --scale: .285; --crown: .62; --split: 12px; margin-top: 10px; }
+  .tier .note, .tier .number { font-size: 12px; }
+  .tier { grid-template-columns: 76px 1fr; }
+  .kinds .inside { font-size: 13px; }
   .rest { margin-top: 46px; font-size: 16px; }
   .ladder { --scale: .42; }
   .ladder > div { grid-template-columns: 1fr; gap: 7px; padding: 13px 0; }
   .install { padding-top: 52px; padding-bottom: 44px; }
 }
 @media (max-width: 374px) { #cover { --scale: .4; } }
-@media (max-width: 340px) { .pyramid { --scale: .29; } }
+@media (max-width: 340px) { .pyramid { --scale: .27; --crown: .76; } }
 @media (hover: none) and (pointer: coarse) { .phone { display: block; } }
 @media (prefers-reduced-motion: no-preference) {
   .tag { transition: color .15s, background-color .15s, border-color .15s; }
@@ -308,34 +322,36 @@ function beams(tiers) {
 const faces = ['#66202a', '#54202a', '#1d4c58', '#1a3f4a', '#23573c', '#1f4a34', '#1b3d2c', '#2a2e34'];
 
 function pyramid(tiers) {
+  const side = samples => row({ samples: samples.map(s => ({ ...s, hint: '' })) });
   const slabs = tiers.map((tier, level) => {
-    const inside = el('div', 'inside', row({ samples: (tier.samples || []).map(s => ({ ...s, hint: '' })) }));
-    const slab = el('div', 'slab', el('span', 'face'), inside);
+    const samples = tier.samples || [];
+    const slab = el('div', 'slab', el('span', 'face'), el('div', 'inside', side(samples.filter(s => !s.gear)), side(samples.filter(s => s.gear))));
     slab.style.setProperty('--face', faces[level] || faces.at(-1));
     return slab;
   });
-  $('pyramid').replaceChildren(...tiers.map((tier, level) => el('div', 'tier',
+  const kinds = el('div', 'tier kinds', el('span', ''), el('div', 'slab', el('div', 'inside', el('span', '', '通货'), el('span', '', '装备'))));
+  $('pyramid').replaceChildren(kinds, ...tiers.map((tier, level) => el('div', 'tier',
     el('span', 'note', tier.note.replace('以上', ''), ...(tier.note.endsWith('以上') ? [el('span', 'up', '以上')] : [])),
     slabs[level], el('span', 'number', String(tier.count), el('small', '', '种')))));
 
-  // 塔顶是平的，这样最贵的一层也放得下名牌。样例按顺序放，放不进斜边以内的就跳过。
+  // 塔顶是平的，这样最贵的一层两边都放得下名牌。样例从中线往外按顺序放，放不进斜边以内的就跳过。
   function fit() {
-    const crown = .38, step = (1 - crown) / slabs.length;
+    const style = getComputedStyle($('pyramid')), crown = +style.getPropertyValue('--crown'), split = parseFloat(style.getPropertyValue('--split'));
+    const step = (1 - crown) / slabs.length;
     slabs.forEach((slab, level) => {
       const top = crown + step * level;
       slab.style.setProperty('--top', top * 100 + '%');
       slab.style.setProperty('--base', (top + step) * 100 + '%');
       const box = slab.getBoundingClientRect();
-      const tags = [...slab.querySelectorAll('.tag')];
-      tags.forEach(tag => { tag.hidden = true; });
-      const shown = [];
-      for (const tag of tags) {
-        tag.hidden = false;
-        shown.push(tag);
-        const first = shown[0].getBoundingClientRect(), last = tag.getBoundingClientRect();
-        const highest = Math.min(...shown.map(t => t.getBoundingClientRect().top));
-        const room = box.width * (top + step * (highest - box.top) / box.height);
-        if (last.right - first.left + 12 > room) shown.pop().hidden = true;
+      for (const line of slab.querySelectorAll('.row')) {
+        const gap = parseFloat(getComputedStyle(line).columnGap);
+        let used = split / 2;
+        for (const tag of line.children) {
+          tag.hidden = false;
+          const { width, top: high } = tag.getBoundingClientRect();
+          const room = box.width * (top + step * (high - box.top) / box.height) / 2 - 6;
+          if (used + width > room) tag.hidden = true; else used += width + gap;
+        }
       }
     });
   }

@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>大帅过滤器：流放之路2国服过滤器</title>
-<meta name="description" content="一款简单清晰的流放之路2国服过滤器。值不值得捡，一眼便知。">
+<meta name="description" content="一款简单清晰的流放之路2国服过滤器，按市价着色，自动隐藏低价物品。">
 <meta property="og:title" content="大帅过滤器">
-<meta property="og:description" content="一款简单清晰的流放之路2国服过滤器。值不值得捡，一眼便知。">
+<meta property="og:description" content="一款简单清晰的流放之路2国服过滤器，按市价着色，自动隐藏低价物品。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://huangjin.online/poe2/dashuai-filter/">
 <meta property="og:image" content="https://huangjin.online/poe2/dashuai-filter/share.png">
@@ -27,6 +27,8 @@ body { color: var(--coal); background: var(--stone); font: 16px/1.7 "PingFang SC
 .wrap { width: min(1136px, 100%); margin: 0 auto; padding: 0 var(--gutter); }
 :focus-visible { outline: 3px solid #2f7de1; outline-offset: 3px; }
 h1, h2, .slogan, ol b { font-family: var(--title); font-weight: 900; }
+/* 窄屏上只在标点处换行，不拆开词语 */
+.slogan, .lead, .again, .aside, ol p { word-break: keep-all; overflow-wrap: anywhere; }
 
 /* 物品名牌，颜色和字号都来自 data.json */
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -44,7 +46,7 @@ h1, h2, .slogan, ol b { font-family: var(--title); font-weight: 900; }
 h1 { display: inline-block; padding: .08em .34em .17em; border: clamp(4px, .5vw, 6px) solid var(--edge); background: #fff; color: var(--seal); font-size: clamp(50px, 10vw, 124px); line-height: 1.16; white-space: nowrap; box-shadow: 0 34px 60px -24px rgba(90, 10, 20, .42); }
 #cover { --scale: .6; display: grid; gap: 9px; margin-top: 26px; min-height: 336px; align-content: start; }
 #cover .row { justify-content: center; }
-.slogan { margin-top: 26px; font-size: clamp(24px, 3vw, 30px); line-height: 1.4; }
+.slogan { margin-top: 26px; font-size: clamp(22px, 3vw, 30px); line-height: 1.4; }
 .about { color: var(--on-stone); }
 .button { display: inline-block; margin-top: 18px; padding: 14px 54px 15px; background: var(--coal); color: #fff; font-size: 20px; font-weight: 600; text-decoration: none; }
 .button:hover { background: var(--seal); }
@@ -52,7 +54,7 @@ h1 { display: inline-block; padding: .08em .34em .17em; border: clamp(4px, .5vw,
 .meta { margin-top: 12px; }
 #day, #times { display: inline-block; }
 #times:not(:empty)::before { content: "，"; }
-.mirror a { margin: 0 .25em; color: inherit; text-underline-offset: 4px; }
+.mirror a { color: inherit; text-underline-offset: 4px; }
 .mirror a:hover { color: var(--seal); }
 .phone { display: none; margin-top: 10px; }
 .phone button { margin-left: 8px; padding: 4px 12px; border: 1px solid #9aa1a8; background: none; color: inherit; font: inherit; }
@@ -91,9 +93,11 @@ h2 { font-size: clamp(29px, 3.4vw, 38px); line-height: 1.35; }
 .inside { position: absolute; inset: 0; display: grid; align-content: center; }
 .inside .row { flex-wrap: nowrap; justify-content: center; }
 .tag[hidden] { display: none; }
-.rest { margin: 64px 0 8px; font-size: 18px; font-weight: 600; }
-h2 + .rest { margin-top: 10px; }
-.ladder > div { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 24px; padding: 11px 0; border-bottom: 1px solid #272b30; }
+.rest { margin: 64px 0 0; font-size: 20px; font-weight: 600; }
+h2 + .rest { margin-top: 14px; }
+.rest + .lead { font-size: 16px; }
+.lead + .ladder { margin-top: 14px; }
+.ladder > div { display: grid; grid-template-columns: 250px 1fr; align-items: center; gap: 24px; padding: 11px 0; border-bottom: 1px solid #272b30; }
 .ladder .note { color: #cdd2d7; }
 
 /* 安装 */
@@ -168,18 +172,18 @@ footer { padding-top: 0; padding-bottom: 40px; color: var(--on-stone); font-size
 <header class="hero">
   <h1>大帅过滤器</h1>
   <div id="cover" aria-label="掉落名牌示例"></div>
-  <p class="slogan">值不值得捡，一眼便知</p>
+  <p class="slogan">按市价着色，自动隐藏低价物品</p>
   <p class="about">一款简单清晰的流放之路2国服过滤器</p>
   <a class="button" id="download" href="https://poe2-cn-dashuai.tos-cn-beijing.volces.com/dashuai-filter/%E5%AE%89%E8%A3%85%E5%A4%A7%E5%B8%85%E8%BF%87%E6%BB%A4%E5%99%A8.exe">免费下载</a>
   <p class="meta">Windows 版，14 MB，<span id="day"></span><span id="times"></span></p>
-  <p class="mirror">下载不了？试试<a id="spare" href="installer.exe" download="安装大帅过滤器.exe">备用地址</a>或<a id="mirror" href="https://pan.quark.cn/s/fa036c882ffc" target="_blank" rel="noopener">夸克网盘</a></p>
-  <p class="phone">请用电脑打开本页下载<button type="button" id="copy">复制网址</button></p>
+  <p class="mirror">其他下载方式：<a id="spare" href="installer.exe" download="安装大帅过滤器.exe">备用地址</a>、<a id="mirror" href="https://pan.quark.cn/s/fa036c882ffc" target="_blank" rel="noopener">夸克网盘</a></p>
+  <p class="phone">请使用电脑访问本页下载<button type="button" id="copy">复制网址</button></p>
 </header>
 
 <main>
   <div class="coal">
     <section class="wrap" aria-labelledby="compare">
-      <h2 id="compare">七款过滤器，按需选用</h2>
+      <h2 id="compare">过滤器一览</h2>
       <p class="lead" id="filter-note" aria-live="polite"></p>
       <div class="tabs" id="filters" role="group" aria-label="过滤器"></div>
       <div class="piles" id="piles"></div>
@@ -187,29 +191,32 @@ footer { padding-top: 0; padding-bottom: 40px; color: var(--on-stone); font-size
     </section>
 
     <section class="wrap" aria-labelledby="colours">
-      <h2 id="colours">颜色怎么看</h2>
-      <h3 class="rest">有光柱，就值得走过去捡</h3>
+      <h2 id="colours">颜色与光柱</h2>
+      <h3 class="rest">光柱</h3>
+      <p class="lead">市价达到混沌石的物品带有光柱，颜色随价位变化。</p>
       <div class="beams" id="beams"></div>
-      <h3 class="rest">越靠上越贵，数字是这一档的物品种数</h3>
+      <h3 class="rest">价位</h3>
+      <p class="lead">按市价由高到低排列，数字为该价位的物品种数。</p>
       <div class="pyramid" id="pyramid"></div>
-      <h3 class="rest">装备和必需品：白框最贵，青框必看，绿框可捡</h3>
+      <h3 class="rest">装备与必需品</h3>
+      <p class="lead">装备的边框颜色表示价值，由高到低为白、红、青、绿。</p>
       <div class="ladder" id="ladder"></div>
     </section>
   </div>
 
   <section class="wrap install" aria-labelledby="install">
-    <h2 id="install">三步装好</h2>
+    <h2 id="install">安装方法</h2>
     <ol>
-      <li><b>下载并打开</b><p>双击安装程序，点“安装”。</p></li>
-      <li><b>进入游戏设定</b><p class="path"><span>Esc ›</span><span>设定 ›</span><span>游戏 ›</span><span>物品过滤器</span></p></li>
-      <li><b>选一款</b><p>拿不准就选“大帅过滤器-终局”。</p></li>
+      <li><b>运行安装程序</b><p>下载后双击打开，点击“安装”。</p></li>
+      <li><b>打开游戏设定</b><p class="path"><span>Esc ›</span><span>设定 ›</span><span>游戏 ›</span><span>物品过滤器</span></p></li>
+      <li><b>选择过滤器</b><p>推荐使用“大帅过滤器-终局”。</p></li>
     </ol>
-    <p class="again"><b>更新市价</b>：再次双击安装程序，点“更新”。</p>
-    <p class="aside">如果 Windows 提示“已保护你的电脑”，点“更多信息”，再点“仍要运行”。安装程序没有购买数字签名，所以会有这个提示。<br>不想运行程序，可以<a id="zip" href="https://poe2-cn-dashuai.tos-cn-beijing.volces.com/dashuai-filter/%E5%A4%A7%E5%B8%85%E8%BF%87%E6%BB%A4%E5%99%A8.zip">下载压缩包</a>，把里面的文件放进“文档\My Games\Path of Exile 2”。</p>
+    <p class="again"><b>更新市价</b>：重新打开安装程序，点击“更新”。</p>
+    <p class="aside">安装程序没有数字签名，Windows 可能提示“已保护你的电脑”，请依次点击“更多信息”和“仍要运行”。<br>也可以<a id="zip" href="https://poe2-cn-dashuai.tos-cn-beijing.volces.com/dashuai-filter/%E5%A4%A7%E5%B8%85%E8%BF%87%E6%BB%A4%E5%99%A8.zip">下载压缩包</a>，将其中的文件解压到“文档\My Games\Path of Exile 2”。</p>
   </section>
 </main>
 
-<footer class="wrap">玩家自制，非官方出品。游戏名称与标志归官方所有。</footer>
+<footer class="wrap">本过滤器由玩家制作，并非官方出品。游戏名称与标志归官方所有。</footer>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -257,7 +264,7 @@ function beams(tiers) {
     const [colour, brief] = sample.beam.split(' ');
     const [metal, light] = metals[colour];
     const lit = el('div', 'lit' + (brief ? ' brief' : ''), el('span', 'beam'), tag({ ...sample, hint: '' }),
-      el('b', '', note), el('small', '', `${metal}色光柱，${brief ? '掉落时亮一下' : '一直亮'}`));
+      el('b', '', note), el('small', '', `${metal}色，${brief ? '仅掉落时短暂显示' : '持续显示'}`));
     lit.style.setProperty('--beam', light);
     return lit;
   }));
@@ -304,7 +311,7 @@ function pyramid(tiers) {
 
 function draw(data) {
   const [y, m, d] = data.day.split('-').map(Number);
-  $('day').textContent = `${y} 年 ${m} 月 ${d} 日市价`;
+  $('day').textContent = `市价更新于 ${y} 年 ${m} 月 ${d} 日`;
   for (const id of ['download', 'spare', 'zip']) $(id).href += '?v=' + data.day;
   $('cover').replaceChildren(...data.cover.map((r, i) => {
     const line = row(r);
@@ -320,9 +327,9 @@ function draw(data) {
     const f = filters[i];
     const drops = f.preview.flatMap(p => p.rows).flatMap(r => r.samples);
     const hidden = drops.filter(s => s.hidden).length;
-    $('filter-note').textContent = f.note;
+    $('filter-note').textContent = `适用于${f.note}。`;
     $('piles').replaceChildren(...f.preview.map(p => el('div', '', el('h3', '', p.name), el('div', 'rows', ...p.rows.map(row)))));
-    $('count').textContent = `同样 ${drops.length} 件掉落，显示 ${drops.length - hidden} 件，隐藏 ${hidden} 件`;
+    $('count').textContent = `示例共 ${drops.length} 件，显示 ${drops.length - hidden} 件，隐藏 ${hidden} 件。`;
   });
 
   beams(data.pyramid);

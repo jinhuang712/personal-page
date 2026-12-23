@@ -72,15 +72,14 @@ h2 { font-size: clamp(29px, 3.4vw, 38px); line-height: 1.35; }
 .piles .rows { display: grid; gap: 9px; }
 .count { margin-top: 30px; color: var(--on-coal); font-size: 15px; }
 /* 金字塔：每层是一个价值档位。--top 和 --base 是这一层顶边和底边的宽度，由脚本填 */
-.pyramid { --tall: 700px; --scale: .47; margin-top: 30px; }
-.tier { display: grid; grid-template-columns: 150px 1fr 110px; align-items: end; border-bottom: 1px solid #2b3036; }
-.tier .note, .tier .number { padding-bottom: 18px; color: #eceef0; font-size: 18px; font-weight: 600; white-space: nowrap; }
+.pyramid { --layer: 72px; --scale: .47; margin-top: 34px; }
+.tier { display: grid; grid-template-columns: 150px 1fr 110px; align-items: center; border-bottom: 1px solid #2b3036; }
+.tier .note, .tier .number { color: #eceef0; font-size: 18px; font-weight: 600; white-space: nowrap; }
 .tier .number { font-size: 24px; text-align: right; line-height: 1.2; }
 .tier small { margin-left: 4px; color: var(--on-coal); font-size: 14px; font-weight: 400; }
-.slab { position: relative; height: calc(var(--tall) * var(--share)); }
+.slab { position: relative; height: var(--layer); }
 .face { position: absolute; inset: 0; background: var(--face); clip-path: polygon(calc(50% - var(--top) / 2) 0, calc(50% + var(--top) / 2) 0, calc(50% + var(--base) / 2) 100%, calc(50% - var(--base) / 2) 100%); }
 .inside { position: absolute; inset: 0; display: grid; align-content: center; }
-.tier:first-child .inside { align-content: end; padding-bottom: 16px; }
 .inside .row { flex-wrap: nowrap; justify-content: center; }
 .tag[hidden] { display: none; }
 .rest { margin: 48px 0 8px; font-size: 18px; font-weight: 600; }
@@ -124,15 +123,15 @@ footer { padding-top: 0; padding-bottom: 40px; color: var(--on-stone); font-size
   .tabs button { min-height: 46px; font-size: 17px; }
   .piles { gap: 26px 14px; --scale: .38; }
   .piles .row { gap: 6px; }
-  .pyramid { --tall: 520px; --scale: .335; margin-top: 22px; }
-  .tier { grid-template-columns: 76px 1fr; grid-template-rows: 1fr auto; }
-  .tier .note, .tier .number { padding: 0; font-size: 12px; line-height: 1.35; }
-  .tier .number { grid-area: 2 / 1; padding-bottom: 6px; color: var(--on-coal); font-weight: 400; text-align: left; }
+  .pyramid { --layer: 50px; --scale: .335; margin-top: 24px; }
+  .tier { grid-template-columns: 76px 1fr; grid-template-rows: 1fr 1fr; }
+  .tier .note, .tier .number { font-size: 12px; line-height: 1.35; }
+  .tier .note { align-self: end; }
+  .tier .number { grid-area: 2 / 1; align-self: start; color: var(--on-coal); font-weight: 400; text-align: left; }
   .slab { grid-area: 1 / 2 / 3 / 3; }
   .up { display: none; }
   .tier small { margin-left: 2px; font-size: 12px; }
   .inside .row { gap: 5px; }
-  .tier:first-child .inside { padding-bottom: 10px; }
   .rest { margin-top: 38px; font-size: 16px; }
   .ladder { --scale: .42; }
   .ladder > div { grid-template-columns: 1fr; gap: 7px; padding: 13px 0; }
@@ -242,21 +241,13 @@ function pyramid(tiers) {
     el('span', 'note', tier.note.replace('以上', ''), ...(tier.note.endsWith('以上') ? [el('span', 'up', '以上')] : [])),
     slabs[level], el('span', 'number', String(tier.count), el('small', '', '种')))));
 
-  // 塔尖比别的层高，塔窄时再加高，直到放得下一件。
+  // 塔顶是平的，这样最贵的一层也放得下名牌。样例按顺序放，放不进斜边以内的就跳过。
   function fit() {
-    for (let tip = .3; tip <= .5; tip += .03) {
-      if (fill(tip)) break;
-    }
-  }
-
-  // 样例按顺序放，放不进斜边以内的就跳过。返回塔尖放下了几件。
-  function fill(tip) {
-    let top = 0, crown = 0;
+    const crown = .38, step = (1 - crown) / slabs.length;
     slabs.forEach((slab, level) => {
-      const share = level ? (1 - tip) / (slabs.length - 1) : tip;
-      slab.style.setProperty('--share', share);
+      const top = crown + step * level;
       slab.style.setProperty('--top', top * 100 + '%');
-      slab.style.setProperty('--base', (top + share) * 100 + '%');
+      slab.style.setProperty('--base', (top + step) * 100 + '%');
       const box = slab.getBoundingClientRect();
       const tags = [...slab.querySelectorAll('.tag')];
       tags.forEach(tag => { tag.hidden = true; });
@@ -266,13 +257,10 @@ function pyramid(tiers) {
         shown.push(tag);
         const first = shown[0].getBoundingClientRect(), last = tag.getBoundingClientRect();
         const highest = Math.min(...shown.map(t => t.getBoundingClientRect().top));
-        const room = box.width * (top + share * (highest - box.top) / box.height);
+        const room = box.width * (top + step * (highest - box.top) / box.height);
         if (last.right - first.left + 12 > room) shown.pop().hidden = true;
       }
-      if (!level) crown = shown.length;
-      top += share;
     });
-    return crown;
   }
   fit();
   addEventListener('resize', fit);

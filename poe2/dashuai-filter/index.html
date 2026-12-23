@@ -71,8 +71,17 @@ h2 { font-size: clamp(29px, 3.4vw, 38px); line-height: 1.35; }
 .piles h3 { margin-bottom: 14px; color: var(--on-coal); font-size: 15px; font-weight: 400; }
 .piles .rows { display: grid; gap: 9px; }
 .count { margin-top: 30px; color: var(--on-coal); font-size: 15px; }
+/* 光柱：游戏里立在物品上方的光。--beam 是它的颜色，由脚本填。短的一根只在掉落时亮一下 */
+.beams { --scale: .56; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 16px; text-align: center; }
+.lit { --height: 210px; --reach: var(--height); position: relative; padding-top: var(--height); }
+.lit.brief { --reach: 116px; }
+.lit .beam { position: absolute; left: 50%; top: calc(var(--height) - var(--reach)); width: 26px; height: calc(var(--reach) + 8px); margin-left: -13px; background: linear-gradient(to top, rgba(var(--beam), .95), rgba(var(--beam), .55) 55%, rgba(var(--beam), 0)); filter: blur(5px); }
+.lit .beam::after { content: ""; position: absolute; inset: 0 10px; background: linear-gradient(to top, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0) 80%); }
+.lit .tag { position: relative; line-height: calc(60px * var(--scale)); }
+.lit b { display: block; margin-top: 16px; font-size: 18px; font-weight: 600; }
+.lit small { display: block; color: var(--on-coal); font-size: 14px; }
 /* 金字塔：每层是一个价值档位。--top 和 --base 是这一层顶边和底边的宽度，由脚本填 */
-.pyramid { --layer: 72px; --scale: .47; margin-top: 34px; }
+.pyramid { --layer: 72px; --scale: .47; margin-top: 22px; }
 .tier { display: grid; grid-template-columns: 150px 1fr 110px; align-items: center; border-bottom: 1px solid #2b3036; }
 .tier .note, .tier .number { color: #eceef0; font-size: 18px; font-weight: 600; white-space: nowrap; }
 .tier .number { font-size: 24px; text-align: right; line-height: 1.2; }
@@ -82,7 +91,8 @@ h2 { font-size: clamp(29px, 3.4vw, 38px); line-height: 1.35; }
 .inside { position: absolute; inset: 0; display: grid; align-content: center; }
 .inside .row { flex-wrap: nowrap; justify-content: center; }
 .tag[hidden] { display: none; }
-.rest { margin: 48px 0 8px; font-size: 18px; font-weight: 600; }
+.rest { margin: 64px 0 8px; font-size: 18px; font-weight: 600; }
+h2 + .rest { margin-top: 10px; }
 .ladder > div { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 24px; padding: 11px 0; border-bottom: 1px solid #272b30; }
 .ladder .note { color: #cdd2d7; }
 
@@ -124,7 +134,12 @@ footer { padding-top: 0; padding-bottom: 40px; color: var(--on-stone); font-size
   .tabs button { min-height: 46px; font-size: 17px; }
   .piles { gap: 26px 14px; --scale: .38; }
   .piles .row { gap: 6px; }
-  .pyramid { --layer: 50px; --scale: .335; margin-top: 24px; }
+  .beams { --scale: .44; grid-template-columns: 1fr 1fr; gap: 26px 8px; }
+  .lit { --height: 132px; }
+  .lit.brief { --reach: 76px; }
+  .lit b { margin-top: 10px; font-size: 16px; }
+  .lit small { font-size: 13px; }
+  .pyramid { --layer: 50px; --scale: .335; margin-top: 16px; }
   .tier { grid-template-columns: 76px 1fr; grid-template-rows: 1fr 1fr; }
   .tier .note, .tier .number { font-size: 12px; line-height: 1.35; }
   .tier .note { align-self: end; }
@@ -133,7 +148,7 @@ footer { padding-top: 0; padding-bottom: 40px; color: var(--on-stone); font-size
   .up { display: none; }
   .tier small { margin-left: 2px; font-size: 12px; }
   .inside .row { gap: 5px; }
-  .rest { margin-top: 38px; font-size: 16px; }
+  .rest { margin-top: 46px; font-size: 16px; }
   .ladder { --scale: .42; }
   .ladder > div { grid-template-columns: 1fr; gap: 7px; padding: 13px 0; }
   .install { padding-top: 52px; padding-bottom: 44px; }
@@ -143,6 +158,8 @@ footer { padding-top: 0; padding-bottom: 40px; color: var(--on-stone); font-size
 @media (prefers-reduced-motion: no-preference) {
   .tag { transition: color .15s, background-color .15s, border-color .15s; }
   #cover .row { animation: land .34s cubic-bezier(.3, 1.5, .6, 1) backwards; animation-delay: calc(var(--i) * 45ms); }
+  .brief .beam { animation: flash 3.6s ease-out infinite; }
+  @keyframes flash { 0%, 100% { opacity: .2; } 7%, 40% { opacity: 1; } 70% { opacity: .2; } }
   @keyframes land { from { opacity: 0; transform: translateY(-26px); } }
 }
 </style>
@@ -171,7 +188,9 @@ footer { padding-top: 0; padding-bottom: 40px; color: var(--on-stone); font-size
 
     <section class="wrap" aria-labelledby="colours">
       <h2 id="colours">颜色怎么看</h2>
-      <p class="lead">越靠上越贵，数字是这一档的物品种数。</p>
+      <h3 class="rest">有光柱，就值得走过去捡</h3>
+      <div class="beams" id="beams"></div>
+      <h3 class="rest">越靠上越贵，数字是这一档的物品种数</h3>
       <div class="pyramid" id="pyramid"></div>
       <h3 class="rest">装备和必需品：白框最贵，青框必看，绿框可捡</h3>
       <div class="ladder" id="ladder"></div>
@@ -227,6 +246,21 @@ function tabs(box, names, start, show) {
   };
   box.replaceChildren(...buttons);
   choose(start);
+}
+
+// 过滤器里光柱的颜色名，和网页上的叫法、画法。
+const metals = { Orange: ['暗金', '255,132,32'], Blue: ['铂金', '74,122,255'], Yellow: ['金', '255,222,60'], White: ['银', '240,244,255'] };
+
+// 每一档画最前面的那件。没有光柱的档不画。
+function beams(tiers) {
+  $('beams').replaceChildren(...tiers.filter(tier => tier.samples?.[0]?.beam).map(({ note, samples: [sample] }) => {
+    const [colour, brief] = sample.beam.split(' ');
+    const [metal, light] = metals[colour];
+    const lit = el('div', 'lit' + (brief ? ' brief' : ''), el('span', 'beam'), tag({ ...sample, hint: '' }),
+      el('b', '', note), el('small', '', `${metal}色光柱，${brief ? '掉落时亮一下' : '一直亮'}`));
+    lit.style.setProperty('--beam', light);
+    return lit;
+  }));
 }
 
 // 塔身的颜色跟着名牌走：红、青、绿，最底层是不值钱的灰。
@@ -291,6 +325,7 @@ function draw(data) {
     $('count').textContent = `同样 ${drops.length} 件掉落，显示 ${drops.length - hidden} 件，隐藏 ${hidden} 件`;
   });
 
+  beams(data.pyramid);
   pyramid(data.pyramid);
   const [goods, , gear] = data.pages;
   $('ladder').replaceChildren(...[...gear.rows, goods.rows.at(-1)].map(r => el('div', '', el('span', 'note', r.note), row(r))));

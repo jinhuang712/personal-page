@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://huangjin.online/poe2/dashuai-filter/">
 <meta property="og:image" content="https://huangjin.online/poe2/dashuai-filter/share.png">
-<meta name="theme-color" content="#e4e6e8">
+<meta name="theme-color" content="#0c0d0f">
 <link rel="canonical" href="https://huangjin.online/poe2/dashuai-filter/">
 <link rel="icon" type="image/png" href="icon.png">
 <style>
@@ -41,26 +41,34 @@ h1, h2, .slogan, ol b { font-family: var(--title); font-weight: 900; }
 .hint { color: var(--on-coal); font-size: 13px; white-space: nowrap; }
 .gone { --size: 32 !important; color: #747b83 !important; background: none !important; border: 1.5px dashed #4d535a !important; }
 
-/* 首屏：标题就是最值钱的那块名牌 */
-.hero { padding: 48px var(--gutter) 52px; text-align: center; }
-h1 { display: inline-block; padding: .08em .34em .17em; border: clamp(4px, .5vw, 6px) solid var(--edge); background: #fff; color: var(--seal); font-size: clamp(50px, 10vw, 124px); line-height: 1.16; white-space: nowrap; box-shadow: 0 34px 60px -24px rgba(90, 10, 20, .42); }
-#cover { --scale: .6; display: grid; gap: 9px; margin-top: 26px; min-height: 336px; align-content: start; }
-#cover .row { justify-content: center; }
-.slogan { margin-top: 26px; font-size: clamp(22px, 3vw, 30px); line-height: 1.4; }
-.about { color: var(--on-stone); }
-.button { display: inline-block; margin-top: 18px; padding: 14px 54px 15px; background: var(--coal); color: #fff; font-size: 20px; font-weight: 600; text-decoration: none; }
-.button:hover { background: var(--seal); }
-.meta, .mirror, .phone { color: var(--on-stone); font-size: 14px; }
+/* 首屏：地上的一摞掉落，一层一个价位，贵的在上。标题是最值钱的那块名牌 */
+.hero { position: relative; isolation: isolate; overflow: hidden; background: #0c0d0f; color: #eceef0; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url(floor.webp) center / cover; }
+.hero::after { content: ""; position: absolute; inset: auto 0 0; z-index: -1; height: 24%; background: linear-gradient(transparent, var(--coal)); }
+.stage { display: grid; padding-top: 40px; padding-bottom: 48px; text-align: center; }
+h1 { justify-self: center; font-size: 50px; padding: .08em .34em .17em; border: clamp(4px, .5vw, 6px) solid var(--edge); background: #fff; color: var(--seal); line-height: 1.16; white-space: nowrap; box-shadow: 0 18px 60px rgba(0, 0, 0, .6); }
+#cover { --scale: .47; position: relative; display: grid; align-content: start; justify-self: center; gap: 5px; min-height: 254px; margin-top: 128px; }
+.say { margin-top: 26px; }
+#cover .row { position: relative; flex-wrap: nowrap; justify-content: center; gap: 5px; }
+#cover .tag { box-shadow: 0 2px 8px rgba(0, 0, 0, .45); }
+#light { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+#light .ray { bottom: 0; }
+#light .pool { mix-blend-mode: color-dodge; }
+.slogan { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.4; }
+.about { color: #bcc3ca; }
+.button { display: inline-block; margin-top: 18px; padding: 14px 54px 15px; background: var(--seal); color: #fff; font-size: 20px; font-weight: 600; text-decoration: none; }
+.button:hover { background: #dd1a2b; }
+.meta, .mirror, .phone { color: #b3bac1; font-size: 14px; }
 .meta { margin-top: 12px; }
 #day, #times { display: inline-block; }
 #times:not(:empty)::before { content: "，"; }
 .mirror a { color: inherit; text-underline-offset: 4px; }
-.mirror a:hover { color: var(--seal); }
+.mirror a:hover { color: #fff; }
 .phone { display: none; margin-top: 10px; }
 .phone button { margin-left: 8px; padding: 4px 12px; border: 1px solid #9aa1a8; background: none; color: inherit; font: inherit; }
 
 /* 深色部分：对比和颜色 */
-.coal { background: var(--coal); color: #eceef0; padding: 68px 0 84px; }
+.coal { overflow-x: clip; background: var(--coal); color: #eceef0; padding: 68px 0 84px; }
 .coal section + section { margin-top: 84px; }
 h2 { font-size: clamp(29px, 3.4vw, 38px); line-height: 1.35; }
 .lead { min-height: 1.7em; color: var(--on-coal); font-size: 17px; }
@@ -73,15 +81,16 @@ h2 { font-size: clamp(29px, 3.4vw, 38px); line-height: 1.35; }
 .piles h3 { margin-bottom: 14px; color: var(--on-coal); font-size: 15px; font-weight: 400; }
 .piles .rows { display: grid; gap: 9px; }
 .count { margin-top: 30px; color: var(--on-coal); font-size: 15px; }
-/* 光柱：游戏里立在物品上方的光。--beam 是它的颜色，由脚本填。短的一根只在掉落时亮一下 */
-.beams { --scale: .56; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 16px; text-align: center; }
-.lit { --height: 210px; --reach: var(--height); position: relative; padding-top: var(--height); }
-.lit.brief { --reach: 116px; }
-.lit .beam { position: absolute; left: 50%; top: calc(var(--height) - var(--reach)); width: 26px; height: calc(var(--reach) + 8px); margin-left: -13px; background: linear-gradient(to top, rgba(var(--beam), .95), rgba(var(--beam), .55) 55%, rgba(var(--beam), 0)); filter: blur(5px); }
-.lit .beam::after { content: ""; position: absolute; inset: 0 10px; background: linear-gradient(to top, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0) 80%); }
+/* 光柱：游戏里立在物品上方的光，细而亮，脚下有一圈光。--beam 是它的颜色，由脚本填。brief 只在掉落时亮一下 */
+.ray { position: absolute; width: 56px; margin-left: -28px; transform-origin: 50% 100%; mix-blend-mode: screen; background: linear-gradient(90deg, transparent 47.2%, rgba(255, 255, 255, .95) 49.2%, rgba(255, 255, 255, .95) 50.8%, transparent 52.8%), linear-gradient(90deg, transparent 42%, rgb(var(--beam)) 48%, rgb(var(--beam)) 52%, transparent 58%), linear-gradient(90deg, transparent 12%, rgba(var(--beam), .34) 50%, transparent 88%); }
+.pool { position: absolute; background: radial-gradient(closest-side, rgba(var(--beam), .9), rgba(var(--beam), .4) 38%, rgba(var(--beam), .1) 70%, transparent); }
+.beams { --scale: .56; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 16px; margin-top: 10px; text-align: center; }
+.lit { --height: 210px; position: relative; padding-top: var(--height); }
+.lit .ray { left: 50%; top: 0; height: calc(var(--height) + 20px); -webkit-mask: linear-gradient(to top, #000 45%, transparent); mask: linear-gradient(to top, #000 45%, transparent); }
+.lit .pool { left: 50%; top: calc(var(--height) - 26px); width: 250px; height: 96px; margin-left: -125px; opacity: .8; }
 .lit .tag { position: relative; line-height: calc(60px * var(--scale)); }
-.lit b { display: block; margin-top: 16px; font-size: 18px; font-weight: 600; }
-.lit small { display: block; color: var(--on-coal); font-size: 14px; }
+.lit b { display: block; position: relative; margin-top: 16px; font-size: 18px; font-weight: 600; }
+.lit small { display: block; position: relative; color: var(--on-coal); font-size: 14px; }
 /* 金字塔：每层是一个价值档位。--top 和 --base 是这一层顶边和底边的宽度，由脚本填 */
 .pyramid { --layer: 72px; --scale: .47; margin-top: 22px; }
 .tier { display: grid; grid-template-columns: 150px 1fr 110px; align-items: center; border-bottom: 1px solid #2b3036; }
@@ -113,23 +122,21 @@ ol p { margin-top: 2px; color: var(--on-stone); }
 .aside a { color: var(--seal); }
 footer { padding-top: 0; padding-bottom: 40px; color: var(--on-stone); font-size: 13px; }
 
-@media (min-width: 861px) and (max-height: 860px) {
-  .hero { padding-top: 26px; padding-bottom: 34px; }
-  h1 { font-size: clamp(50px, 7vw, 86px); }
-  #cover { --scale: .48; gap: 7px; margin-top: 18px; min-height: 270px; }
-  .slogan { margin-top: 14px; font-size: 24px; }
-  .button { margin-top: 10px; padding: 11px 46px 12px; font-size: 18px; }
-  .meta { margin-top: 8px; }
+/* 宽屏：文字在左，掉落在右，光柱从地面一直伸出画面。地面放大并靠左，亮的地方就在掉落下面 */
+@media (min-width: 861px) {
+  .hero::before { background-size: max(130vw, 1733px) auto; background-position: 0 45%; }
+  .stage { grid-template: 1fr auto auto 1fr / 1fr 1fr; column-gap: 40px; min-height: min(780px, 100vh); padding-top: 48px; padding-bottom: 84px; }
+  h1 { grid-area: 2 / 1; font-size: clamp(58px, 6.2vw, 88px); }
+  .say { grid-area: 3 / 1; margin-top: 30px; }
+  #cover { --scale: .5; grid-area: 1 / 2 / 5 / 3; align-self: end; margin-top: 200px; }
 }
+@media (min-width: 1181px) { #cover { --scale: .64; min-height: 330px; } }
 @media (max-width: 860px) {
   .piles { grid-template-columns: 1fr 1fr; }
   .piles > :first-child { grid-row: span 2; }
   ol { grid-template-columns: 1fr; gap: 26px; }
 }
 @media (max-width: 560px) {
-  .hero { padding-top: 30px; padding-bottom: 40px; }
-  #cover { --scale: .43; gap: 7px; min-height: 248px; }
-  #cover .row { gap: 6px; }
   #times { display: block; }
   #times:not(:empty)::before { content: none; }
   .coal { padding: 52px 0 60px; }
@@ -140,7 +147,7 @@ footer { padding-top: 0; padding-bottom: 40px; color: var(--on-stone); font-size
   .piles .row { gap: 6px; }
   .beams { --scale: .44; grid-template-columns: 1fr 1fr; gap: 26px 8px; }
   .lit { --height: 132px; }
-  .lit.brief { --reach: 76px; }
+  .lit .pool { width: 170px; height: 76px; margin-left: -85px; }
   .lit b { margin-top: 10px; font-size: 16px; }
   .lit small { font-size: 13px; }
   .pyramid { --layer: 50px; --scale: .335; margin-top: 16px; }
@@ -157,27 +164,31 @@ footer { padding-top: 0; padding-bottom: 40px; color: var(--on-stone); font-size
   .ladder > div { grid-template-columns: 1fr; gap: 7px; padding: 13px 0; }
   .install { padding-top: 52px; padding-bottom: 44px; }
 }
+@media (max-width: 374px) { #cover { --scale: .4; } }
 @media (max-width: 340px) { .pyramid { --scale: .29; } }
 @media (hover: none) and (pointer: coarse) { .phone { display: block; } }
 @media (prefers-reduced-motion: no-preference) {
   .tag { transition: color .15s, background-color .15s, border-color .15s; }
-  #cover .row { animation: land .34s cubic-bezier(.3, 1.5, .6, 1) backwards; animation-delay: calc(var(--i) * 45ms); }
-  .brief .beam { animation: flash 3.6s ease-out infinite; }
+  .ray.brief, .pool.brief { animation: flash 3.6s ease-out infinite; }
   @keyframes flash { 0%, 100% { opacity: .2; } 7%, 40% { opacity: 1; } 70% { opacity: .2; } }
-  @keyframes land { from { opacity: 0; transform: translateY(-26px); } }
 }
 </style>
 </head>
 <body>
 <header class="hero">
+  <div id="light" aria-hidden="true"></div>
+  <div class="wrap stage">
   <h1>大帅过滤器</h1>
-  <div id="cover" aria-label="掉落名牌示例"></div>
+  <div id="cover" aria-label="掉落示例，价值高的在上"></div>
+  <div class="say">
   <p class="slogan">按市价着色，自动隐藏低价物品</p>
   <p class="about">一款简单清晰的流放之路2国服过滤器</p>
   <a class="button" id="download" href="https://poe2-cn-dashuai.tos-cn-beijing.volces.com/dashuai-filter/%E5%AE%89%E8%A3%85%E5%A4%A7%E5%B8%85%E8%BF%87%E6%BB%A4%E5%99%A8.exe">免费下载</a>
   <p class="meta">Windows 版，14 MB，<span id="day"></span><span id="times"></span></p>
   <p class="mirror">其他下载方式：<a id="spare" href="installer.exe" download="安装大帅过滤器.exe">备用地址</a>、<a id="mirror" href="https://pan.quark.cn/s/fa036c882ffc" target="_blank" rel="noopener">夸克网盘</a></p>
   <p class="phone">请使用电脑访问本页下载<button type="button" id="copy">复制网址</button></p>
+  </div>
+  </div>
 </header>
 
 <main>
@@ -234,6 +245,7 @@ function tag(sample) {
   const label = el('span', 'tag' + (sample.hidden ? ' gone' : ''), sample.name);
   label.style.cssText = `--size:${sample.font};color:${rgb(sample.text)};background-color:${rgb(sample.background)};border-color:${rgb(sample.border || sample.background)}`;
   if (sample.sockets) label.append(el('span', 'sockets', ...Array.from({ length: sample.sockets }, () => el('i', ''))));
+  if (sample.beam) label.dataset.beam = sample.beam;
   if (sample.hidden) label.title = '已隐藏';
   return sample.hint ? el('span', 'drop', label, el('span', 'hint', sample.hint)) : label;
 }
@@ -258,12 +270,33 @@ function tabs(box, names, start, show) {
 // 过滤器里光柱的颜色名，和网页上的叫法、画法。
 const metals = { Orange: ['暗金', '255,132,32'], Blue: ['铂金', '74,122,255'], Yellow: ['金', '255,222,60'], White: ['银', '240,244,255'] };
 
+const glow = brief => ['pool', 'ray'].map(name => el('i', name + (brief ? ' brief' : '')));
+
+// 首屏的光柱从各自的名牌后面升起。越贵的一层越靠外，从外到里均匀排开，所以不会叠在一起；越靠外越向外斜，和游戏里的视角一样。
+function shine() {
+  const hero = $('light').getBoundingClientRect(), pile = $('cover').getBoundingClientRect();
+  const half = pile.width / 2, centre = pile.left + half;
+  const rows = [...$('cover').children].map(line => [...line.children].filter(label => label.dataset.beam)).filter(line => line.length);
+  const boxes = (rows[1] || rows[0] || []).map(label => label.getBoundingClientRect());
+  const inner = Math.max(...boxes.map(box => Math.max(centre - box.left, box.right - centre))) - 14; // 从第二层的外缘往里排
+  $('light').replaceChildren(...rows.flatMap((line, level) => line.flatMap(label => {
+    const [colour, brief] = label.dataset.beam.split(' '), box = label.getBoundingClientRect();
+    const side = Math.sign(box.left + box.width / 2 - centre), reach = level ? inner * (rows.length - level) / (rows.length - 1) : half * .8;
+    const x = Math.min(Math.max(centre + side * reach, box.left + 10), box.right - 10), foot = box.top + box.height / 2;
+    const [pool, ray] = glow(brief);
+    for (const part of [pool, ray]) part.style.setProperty('--beam', metals[colour][1]);
+    Object.assign(pool.style, { left: box.left - box.width * .25 - hero.left + 'px', top: foot - box.height * 1.1 - hero.top + 'px', width: box.width * 1.5 + 'px', height: box.height * 2.6 + 'px' });
+    Object.assign(ray.style, { left: x - hero.left + 'px', bottom: hero.bottom - foot + 'px', height: (foot - hero.top) * 1.1 + 'px', transform: `rotate(${(x - centre) / half * 7}deg)` });
+    return [pool, ray];
+  })));
+}
+
 // 每一档画最前面的那件。没有光柱的档不画。
 function beams(tiers) {
   $('beams').replaceChildren(...tiers.filter(tier => tier.samples?.[0]?.beam).map(({ note, samples: [sample] }) => {
     const [colour, brief] = sample.beam.split(' ');
     const [metal, light] = metals[colour];
-    const lit = el('div', 'lit' + (brief ? ' brief' : ''), el('span', 'beam'), tag({ ...sample, hint: '' }),
+    const lit = el('div', 'lit', ...glow(brief), tag({ ...sample, hint: '' }),
       el('b', '', note), el('small', '', `${metal}色，${brief ? '仅掉落时短暂显示' : '持续显示'}`));
     lit.style.setProperty('--beam', light);
     return lit;
@@ -313,11 +346,9 @@ function draw(data) {
   const [y, m, d] = data.day.split('-').map(Number);
   $('day').textContent = `市价更新于 ${y} 年 ${m} 月 ${d} 日`;
   for (const id of ['download', 'spare', 'zip']) $(id).href += '?v=' + data.day;
-  $('cover').replaceChildren(...data.cover.map((r, i) => {
-    const line = row(r);
-    line.style.setProperty('--i', i);
-    return line;
-  }));
+  $('cover').replaceChildren(...data.cover.map(row));
+  shine();
+  addEventListener('resize', shine);
 
   const filters = data.filters;
   tabs($('filters'), filters.map(f => {

@@ -54,7 +54,7 @@ js/main.js → const copy = { zh: ..., en: ... }
 `poe2/dashuai-filter/` 是独立页面，地址 https://huangjin.online/poe2/dashuai-filter/ ，主页不放入口，样式也不跟主页走。
 
 - `index.html` 是手写的；`installer.exe`、`filters.zip` 和 `data.json` 由工具生成，不要手改。
-- 更新市价或过滤器后，在 `~/dev/games/poe2-cn-filter-pro` 运行下面的命令，再提交并推送：
+- 更新市价或过滤器后，在 `~/dev/games/poe2-dashuai-filter` 运行下面的命令，再提交并推送：
 
 ```bash
 poe2-filter page ~/dev/personal/personal-page/poe2/dashuai-filter

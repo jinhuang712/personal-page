@@ -44,7 +44,7 @@ h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1.15; font-weight: 700; let
 .button:hover { background: var(--accent-deep); }
 .meta { color: var(--chalk); font-size: 14px; line-height: 1.6; }
 .mirror { margin-top: 16px; color: var(--chalk); font-size: 15px; }
-.mirror a { color: inherit; text-decoration-color: currentColor; text-underline-offset: 4px; }
+.mirror a { margin: 0 .25em; color: inherit; text-decoration-color: currentColor; text-underline-offset: 4px; }
 .mirror a:hover { color: #fff; }
 .phone { display: none; margin-top: 18px; font-size: 14px; color: var(--chalk); }
 .phone button { margin-left: 8px; padding: 4px 12px; border: 1px solid var(--shadow); border-radius: 5px; background: none; color: inherit; font: inherit; }
@@ -111,10 +111,10 @@ footer.wrap { margin-top: 64px; padding-top: 0; padding-bottom: 44px; color: var
       <p class="slogan">值不值得捡，一眼便知</p>
       <p class="about">一款简单清晰的流放之路2国服过滤器</p>
       <div class="get">
-        <a class="button" id="download" href="installer.exe" download="安装大帅过滤器.exe">免费下载</a>
+        <a class="button" id="download" href="https://gitee.com/huang-jin-712/poe2-dashuai-filter/releases/download/latest/%E5%AE%89%E8%A3%85%E5%A4%A7%E5%B8%85%E8%BF%87%E6%BB%A4%E5%99%A8.exe">免费下载</a>
         <p class="meta">Windows 版，12 MB<br><span id="day"></span></p>
       </div>
-      <p class="mirror">下载慢？<a id="mirror" href="https://pan.quark.cn/s/fa036c882ffc" target="_blank" rel="noopener">用夸克网盘下载</a></p>
+      <p class="mirror">下载不了？试试<a id="spare" href="installer.exe" download="安装大帅过滤器.exe">备用地址</a>或<a id="mirror" href="https://pan.quark.cn/s/fa036c882ffc" target="_blank" rel="noopener">夸克网盘</a></p>
       <p class="phone">请用电脑打开本页下载<button type="button" id="copy">复制网址</button></p>
     </div>
     <div id="cover" aria-label="掉落名牌示例"></div>
@@ -146,7 +146,7 @@ footer.wrap { margin-top: 64px; padding-top: 0; padding-bottom: 44px; color: var
       <li><b>进入游戏设定</b><p class="path"><span>Esc ›</span><span>设定 ›</span><span>游戏 ›</span><span>物品过滤器</span></p></li>
       <li><b>选一款</b><p>拿不准就选“大帅过滤器-终局”。</p></li>
     </ol>
-    <p class="aside">如果 Windows 提示“已保护你的电脑”，点“更多信息”，再点“仍要运行”。安装程序没有购买数字签名，所以会有这个提示。<br>不想运行程序，可以<a id="zip" href="filters.zip" download="大帅过滤器.zip">下载压缩包</a>，把里面的文件放进“文档\My Games\Path of Exile 2”。</p>
+    <p class="aside">如果 Windows 提示“已保护你的电脑”，点“更多信息”，再点“仍要运行”。安装程序没有购买数字签名，所以会有这个提示。<br>不想运行程序，可以<a id="zip" href="https://gitee.com/huang-jin-712/poe2-dashuai-filter/releases/download/latest/%E5%A4%A7%E5%B8%85%E8%BF%87%E6%BB%A4%E5%99%A8.zip">下载压缩包</a>，把里面的文件放进“文档\My Games\Path of Exile 2”。</p>
   </section>
 </main>
 
@@ -191,7 +191,7 @@ function tabs(box, names, start, show) {
 function draw(data) {
   const [y, m, d] = data.day.split('-').map(Number);
   $('day').textContent = `${y} 年 ${m} 月 ${d} 日市价`;
-  for (const id of ['download', 'zip']) $(id).href += '?v=' + data.day;
+  $('spare').href += '?v=' + data.day;
   $('cover').replaceChildren(...data.cover.map(row));
 
   const filters = data.filters;

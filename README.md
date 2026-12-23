@@ -60,8 +60,9 @@ js/main.js → const copy = { zh: ..., en: ... }
 poe2-filter page ~/dev/personal/personal-page/poe2/dashuai-filter
 ```
 
-- 每次更新会让仓库增加约 12 MB。放在同一个域名下，是因为国内打开 GitHub 的下载地址经常失败。
-- 国内下载慢的人用夸克网盘。`index.html` 里的链接分享的是网盘文件夹 `/大帅过滤器`，里面是同一份安装程序和压缩包，永久有效。更新下载文件后，网盘里的两个文件也要换，再不登录打开链接检查一次。
+- 主下载按钮和压缩包指向 [Gitee 发行版](https://gitee.com/huang-jin-712/poe2-dashuai-filter/releases)，因为国内访问快，也不用登录。链接里的 `latest` 总是最新一版，所以更新时只要在 Gitee 新建一个发行版，传同名的 `安装大帅过滤器.exe` 和 `大帅过滤器.zip`，不用改网页。每个仓库的附件总共不能超过 1 GB，满了就删旧版。
+- 备用有两处：同一文件夹里的 `installer.exe`，以及夸克网盘文件夹 `/大帅过滤器` 的永久分享。更新时三处都要换，再不登录各下载一次。
+- 每次更新会让仓库增加约 12 MB。
 - `share.png` 是分享时的封面图，`logo.png` 是国服官网的游戏标志。
 
 ## 天赋模拟器

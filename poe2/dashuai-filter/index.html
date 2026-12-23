@@ -43,6 +43,9 @@ h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1.15; font-weight: 700; let
 .button { display: inline-block; padding: 13px 34px 14px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; font: inherit; font-size: 18px; font-weight: 600; text-decoration: none; cursor: pointer; }
 .button:hover { background: var(--accent-deep); }
 .meta { color: var(--chalk); font-size: 14px; line-height: 1.6; }
+.mirror { margin-top: 16px; color: var(--chalk); font-size: 15px; }
+.mirror a { color: inherit; text-decoration-color: currentColor; text-underline-offset: 4px; }
+.mirror a:hover { color: #fff; }
 .phone { display: none; margin-top: 18px; font-size: 14px; color: var(--chalk); }
 .phone button { margin-left: 8px; padding: 4px 12px; border: 1px solid var(--shadow); border-radius: 5px; background: none; color: inherit; font: inherit; }
 #cover { --scale: .54; display: grid; gap: 10px; }
@@ -111,6 +114,7 @@ footer.wrap { margin-top: 64px; padding-top: 0; padding-bottom: 44px; color: var
         <a class="button" id="download" href="installer.exe" download="安装大帅过滤器.exe">免费下载</a>
         <p class="meta">Windows 版，12 MB<br><span id="day"></span></p>
       </div>
+      <p class="mirror">下载慢？<a id="mirror" href="https://pan.quark.cn/s/2cf96d781cc7" target="_blank" rel="noopener">用夸克网盘下载</a></p>
       <p class="phone">请用电脑打开本页下载<button type="button" id="copy">复制网址</button></p>
     </div>
     <div id="cover" aria-label="掉落名牌示例"></div>

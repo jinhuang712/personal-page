@@ -44,7 +44,8 @@ python3 -m http.server 8000
 
 `poe2/dashuai-filter/` 是独立页面，地址 https://huangjin.online/poe2/dashuai-filter/ ，主页的「流放之路 2」里有入口，样式不跟主页走。
 
-- `index.html` 是手写的；`installer.exe`、`filters.zip` 和 `data.json` 由工具生成，不要手改。
+- `index.html` 是手写的；`installer.exe`、`filters.zip`、`latest-1.zip` 和 `data.json` 由工具生成，不要手改。
+- `latest-1.zip` 是最新的过滤器，玩家手里的安装程序打开时来取它：先找火山引擎，取不到再找本页这一份。这两个地址写死在安装程序里，不能改，也不能删。
 - 更新市价或过滤器后，在 `~/dev/games/poe2-dashuai-filter` 运行下面的命令。它更新本页的文件和 `share.png`，提交并推送，再更新其他下载处：
 
 ```bash

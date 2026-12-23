@@ -128,7 +128,7 @@ footer { padding-top: 0; padding-bottom: 40px; color: var(--on-stone); font-size
   .stage { grid-template: 1fr auto auto 1fr / 1fr 1fr; column-gap: 40px; min-height: min(780px, 100vh); padding-top: 48px; padding-bottom: 84px; }
   h1 { grid-area: 2 / 1; font-size: clamp(58px, 6.2vw, 88px); }
   .say { grid-area: 3 / 1; margin-top: 30px; }
-  #cover { --scale: .5; grid-area: 1 / 2 / 5 / 3; align-self: end; margin-top: 200px; }
+  #cover { --scale: .5; grid-area: 1 / 2 / 5 / 3; align-self: end; margin-top: clamp(130px, 22vh, 200px); }
 }
 @media (min-width: 1181px) { #cover { --scale: .64; min-height: 330px; } }
 @media (max-width: 860px) {
@@ -277,12 +277,13 @@ function shine() {
   const hero = $('light').getBoundingClientRect(), pile = $('cover').getBoundingClientRect();
   const half = pile.width / 2, centre = pile.left + half;
   const rows = [...$('cover').children].map(line => [...line.children].filter(label => label.dataset.beam)).filter(line => line.length);
-  const boxes = (rows[1] || rows[0] || []).map(label => label.getBoundingClientRect());
-  const inner = Math.max(...boxes.map(box => Math.max(centre - box.left, box.right - centre))) - 14; // 从第二层的外缘往里排
+  // 每一层的光柱要落在自己的名牌里，所以最窄的那层决定能排多宽。
+  const share = level => (rows.length - level - .5) / rows.length;
+  const width = Math.min(...rows.map((line, level) => Math.min(...line.map(label => label.getBoundingClientRect()).map(box => Math.max(centre - box.left, box.right - centre) - 12)) / share(level)));
   $('light').replaceChildren(...rows.flatMap((line, level) => line.flatMap(label => {
     const [colour, brief] = label.dataset.beam.split(' '), box = label.getBoundingClientRect();
-    const side = Math.sign(box.left + box.width / 2 - centre), reach = level ? inner * (rows.length - level) / (rows.length - 1) : half * .8;
-    const x = Math.min(Math.max(centre + side * reach, box.left + 10), box.right - 10), foot = box.top + box.height / 2;
+    const side = Math.sign(box.left + box.width / 2 - centre);
+    const x = Math.min(Math.max(centre + side * width * share(level), box.left + 10), box.right - 10), foot = box.top + box.height / 2;
     const [pool, ray] = glow(brief);
     for (const part of [pool, ray]) part.style.setProperty('--beam', metals[colour][1]);
     Object.assign(pool.style, { left: box.left - box.width * .25 - hero.left + 'px', top: foot - box.height * 1.1 - hero.top + 'px', width: box.width * 1.5 + 'px', height: box.height * 2.6 + 'px' });

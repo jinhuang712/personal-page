@@ -63,7 +63,7 @@ poe2-filter page ~/dev/personal/personal-page/poe2/dashuai-filter
 - 主下载按钮和压缩包指向同一文件夹里的 `installer.exe` 和 `filters.zip`。Gitee 在 2026-12-23 屏蔽了账号，发布当天就不能下载，所以不要再把按钮指向那里。
 - 国内下载慢的人用夸克网盘文件夹 `/大帅过滤器` 的永久分享。更新时两处都要换，再不登录打开检查一次。
 - 每次更新会让仓库增加约 12 MB。
-- `share.png` 是分享时的封面图，`logo.png` 是国服官网的游戏标志。
+- `share.png` 是分享时的封面图，`logo.webp` 是国服官网的游戏标志。
 
 ## 天赋模拟器
 

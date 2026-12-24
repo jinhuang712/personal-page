@@ -79,13 +79,6 @@ go run ./cmd/poe2-tree site ~/dev/personal/personal-page/poe2/skill-tree https:/
 - 图像在 `art/`，网页只加载所选职业的图像。图像没有变化时，更新只让仓库增加约 1 MB。
 - `share.jpg` 是分享时的封面图。
 
-## 骨矛穿刺攻略
-
-攻略在飞书文档： https://my.feishu.cn/docx/FuBydtwyuow2uHxK1jOcPXF0nhc 。`poe2/bd/gumao-chuanci/` 只负责把旧地址 https://huangjin.online/poe2/bd/gumao-chuanci/ 跳转过去，主页不放入口。
-
-- `share.jpg` 是分享旧地址时的封面图。
-- 更新攻略的方法写在 `~/dev/games/poe2/AGENTS.md`。
-
 ## 发布
 
 GitHub Pages 从 `main` 分支发布，`git push origin main` 即上线。
